@@ -1,0 +1,11 @@
+apiVersion: 1
+datasources:
+  - name: PaceGuard Prometheus
+    uid: paceguard-prom
+    type: prometheus
+    access: proxy
+    url: $PACEGUARD_PROMETHEUS_URL
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 5s

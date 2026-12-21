@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.prom text eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.pdf binary
+*.pptx binary
+/reports/cities.html binary
+/reports/evidently.html binary

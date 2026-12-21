@@ -1,0 +1,117 @@
+<!doctype html>
+    <html lang="ru"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PaceGuard ML. Мониторинг модели на данных Нью-Йоркского марафона</title>
+    <style>
+* { box-sizing: border-box }
+body { margin: 0; background: #eaf0f3; color: #12324b;
+       font: 17px/1.35 "Segoe UI", Arial, sans-serif; font-variant-numeric: tabular-nums }
+main { max-width: 1060px; margin: auto; padding: 18px 0 }
+header, section { padding: 26px 34px; margin: 0 0 18px; background: white }
+header { background: #102f49; color: white; padding-block: 34px }
+header p { color: #c9dfe9; margin-bottom: 0 }
+header strong { color: #91e3d6 }
+h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.025em }
+h1 { font-size: 41px; margin-top: 12px }
+h2 { font-size: 30px }
+p { margin: 10px 0 16px }
+section { break-inside: avoid }
+section p:last-child { margin-bottom: 0 }
+div { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; text-align: right }
+th, td { padding: 8px 11px; border-bottom: 1px solid #dfe9ec; white-space: nowrap }
+th { font-weight: 600 }
+thead { background: #143953; color: white }
+th:first-child, .left { text-align: left }
+tbody tr:nth-child(even) { background: #f3f7f8 }
+tbody tr.focus { background: #e1f4ef; font-weight: 700 }
+.ref, a { color: #006f68 }
+.sim { color: #ad4425 }
+.legend { color: #476074; font-size: 15px }
+.conclusion { padding-left: 15px; border-left: 4px solid #0b8179; margin-top: 16px }
+.bar { display: inline-block; vertical-align: middle; width: 92px; height: 8px;
+       margin-right: 12px; background: #dce5e9 }
+.bar span { display: block; height: 100%; background: currentColor }
+#fairness th, #fairness td { padding: 6px 9px }
+@media (max-width: 780px) {
+    header, section { padding: 18px }
+    h1 { font-size: 32px }
+    h2 { font-size: 26px }
+    .bar { display: none }
+}
+@media print {
+    @page { size: A4 landscape; margin: 12mm }
+    body { background: white; print-color-adjust: exact }
+    main { padding: 0 }
+    header, section { padding: 12px }
+    div { overflow: visible }
+}
+</style></head>
+    <body><main>
+    <header><strong>PaceGuard ML</strong> / Нью-Йоркский марафон 2025 года
+    <h1>Прогноз замедления после середины дистанции</h1>
+    <p>Гогита Мандзулашвили, РИМ-250922к</p></header>
+
+    <section id="quality">
+    <h2>Качество прогноза на отметке 15 км</h2>
+    <p>Замедление означает, что на вторую половину марафона ушло более чем на 15% больше
+    времени, чем на первую. CatBoost использует возраст и время на отметках 5, 10 и 15 км.</p>
+    <div><table>
+    <thead><tr><th>Показатель</th><th>Контроль, n = 28 037</th>
+    <th>Сдвиг, n = 20 376</th></tr></thead>
+    <tbody><tr><th>Фактическая доля замедлений</th><td class="ref"><span class="bar" aria-hidden="true"><span style="width:34.15%"></span></span>34,2%</td><td class="sim"><span class="bar" aria-hidden="true"><span style="width:9.40%"></span></span>9,4%</td></tr><tr><th>Точность предупреждений (Precision)</th><td class="ref"><span class="bar" aria-hidden="true"><span style="width:44.20%"></span></span>44,2%</td><td class="sim"><span class="bar" aria-hidden="true"><span style="width:13.56%"></span></span>13,6%</td></tr><tr><th>Полнота (Recall)</th><td class="ref"><span class="bar" aria-hidden="true"><span style="width:60.80%"></span></span>60,8%</td><td class="sim"><span class="bar" aria-hidden="true"><span style="width:59.16%"></span></span>59,2%</td></tr><tr class="focus"><th>F1 для класса «замедление»</th><td class="ref"><span class="bar" aria-hidden="true"><span style="width:51.19%"></span></span>0,512</td><td class="sim"><span class="bar" aria-hidden="true"><span style="width:22.06%"></span></span>0,221</td></tr><tr><th>Доля верных прогнозов (Accuracy)</th><td class="ref"><span class="bar" aria-hidden="true"><span style="width:60.40%"></span></span>60,4%</td><td class="sim"><span class="bar" aria-hidden="true"><span style="width:60.71%"></span></span>60,7%</td></tr><tr><th>ROC AUC</th><td class="ref"><span class="bar" aria-hidden="true"><span style="width:64.83%"></span></span>0,648</td><td class="sim"><span class="bar" aria-hidden="true"><span style="width:64.15%"></span></span>0,642</td></tr></tbody></table></div>
+    <p class="legend">Длина полосы соответствует значению от 0 до 1.
+    F1 объединяет точность и полноту прогноза.</p>
+    <p class="conclusion">После сдвига модель выдала <b>8 357</b> предупреждений.
+    Из них верных <b>1 133</b>, ложных <b>7 224</b>.
+    Модель пропустила <b>782</b> замедлений.
+    При сравнении точности важно учитывать, что замедления стали встречаться реже.</p>
+    </section>
+
+    <section id="scenarios">
+    <h2>Как меняется F1 при каждом сдвиге</h2>
+    <p>Я обучил CatBoost на 39 610 результатах Бостона 2021–2022 годов.
+    На данных 2023 года выбрал порог вероятности 0,3275
+    по максимуму F1. Для всех проверок порог и модель одинаковы.</p>
+    <div><table><thead><tr><th>Сценарий</th><th>Бегунов</th><th>Замедлились</th>
+    <th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody><tr><th>Бостон 2024</th><td>25 262</td><td>45,0%</td><td>0,616</td><td>0,567</td><td>0,590</td></tr><tr><th>Нью-Йорк 2025, контроль</th><td>28 037</td><td>34,2%</td><td>0,442</td><td>0,608</td><td>0,512</td></tr><tr><th>Только возраст +5 лет</th><td>28 037</td><td>34,2%</td><td>0,443</td><td>0,599</td><td>0,509</td></tr><tr><th>Только доля замедлений</th><td>20 376</td><td>9,4%</td><td>0,136</td><td>0,602</td><td>0,221</td></tr><tr><th>Оба сдвига</th><td>20 376</td><td>9,4%</td><td>0,136</td><td>0,592</td><td>0,221</td></tr></tbody></table></div>
+    <p class="legend">Для изменения баланса классов я случайно оставил 20% случаев замедления
+    и все остальные наблюдения. Три симуляции используют данные контрольной группы.</p>
+    <p class="conclusion">При двух сдвигах F1 снизился на <b>56,9%</b> относительно контроля.
+    Основная потеря точности проявилась при уменьшении доли замедлений.
+    Prometheus подаёт сигнал, если F1 держится ниже 0,4607 в течение 10 секунд.</p>
+    <p><a href="cities.html">Evidently. Сравнение Бостона и Нью-Йорка</a></p>
+    </section>
+
+    <section id="fairness">
+    <h2>Различия в качестве прогноза по полу</h2>
+    <p>Я исключил пол из обучения и использовал его для проверки ошибок.
+    Разрывы показывают абсолютную разницу между женщинами (F) и мужчинами (M).</p>
+    <div><table>
+    <thead><tr><th>Выборка</th><th>Бегунов</th><th>Замедлений</th><th>Сигналы</th>
+    <th>TPR</th><th>95% ДИ для TPR</th><th>FPR</th><th>F1</th></tr></thead>
+    <tbody><tr><th class="ref">Контроль, F</th><td>12 785</td><td>3 469</td><td>55,2%</td><td>67,8%</td><td>66,2%–69,3%</td><td>50,5%</td><td>0,447</td></tr><tr><th class="ref">Контроль, M</th><td>15 190</td><td>6 090</td><td>40,1%</td><td>56,8%</td><td>55,6%–58,0%</td><td>28,8%</td><td>0,568</td></tr><tr><th class="ref">Контроль, X</th><td>62</td><td>17</td><td>51,6%</td><td>64,7%</td><td>41,3%–82,7%</td><td>46,7%</td><td>0,449</td></tr><tr><th class="sim">Сдвиг, F</th><td>10 003</td><td>687</td><td>51,2%</td><td>66,5%</td><td>62,9%–69,9%</td><td>50,0%</td><td>0,157</td></tr><tr><th class="sim">Сдвиг, M</th><td>10 325</td><td>1 225</td><td>31,2%</td><td>55,1%</td><td>52,3%–57,9%</td><td>27,9%</td><td>0,304</td></tr><tr><th class="sim">Сдвиг, X</th><td>48</td><td>3</td><td>45,8%</td><td>33,3%</td><td>6,1%–79,2%</td><td>46,7%</td><td>0,080</td></tr></tbody></table></div>
+    <p class="legend">Сигналы показывают долю бегунов с предупреждением.
+    TPR отражает долю обнаруженных замедлений, FPR показывает долю ложных сигналов среди
+    бегунов без замедления. Для TPR приведён доверительный интервал Уилсона.</p>
+    <p class="conclusion">Разрыв в доле предупреждений составил
+    <b>15,13 п. п.</b> в контроле и <b>19,99 п. п.</b> после сдвига.
+    Разрыв в полноте составил <b>11,00 п. п.</b> и
+    <b>11,42 п. п.</b> соответственно.
+    Эти различия зависят от состава групп и сами по себе не устанавливают причину ошибок.</p>
+    </section>
+
+    <section id="drift">
+    <h2>Какие распределения изменились по оценке Evidently</h2>
+    <p>Из контрольной выборки я отобрал подмножество с меньшей долей замедлений
+    и увеличил возраст каждого участника на пять лет. Фактические результаты забега сохранил.</p>
+    <div><table>
+    <thead><tr><th>Показатель</th><th class="left">Расстояние</th><th>Значение</th>
+    <th>Порог</th><th>Результат</th></tr></thead><tbody><tr><th>Возраст</th><td class="left">Вассерштейна</td><td>0,391</td><td>0,100</td><td class="sim"><b>Есть сдвиг</b></td></tr><tr><th>Темп на 5 км</th><td class="left">Вассерштейна</td><td>0,055</td><td>0,100</td><td class="ref"><b>В пределах порога</b></td></tr><tr><th>Темп на 10 км</th><td class="left">Вассерштейна</td><td>0,066</td><td>0,100</td><td class="ref"><b>В пределах порога</b></td></tr><tr><th>Темп на 15 км</th><td class="left">Вассерштейна</td><td>0,079</td><td>0,100</td><td class="ref"><b>В пределах порога</b></td></tr><tr><th>Класс замедления</th><td class="left">Дженсена и Шеннона</td><td>0,217</td><td>0,100</td><td class="sim"><b>Есть сдвиг</b></td></tr></tbody></table></div>
+    <p class="legend">Чем больше расстояние, тем сильнее сдвиг по выбранной метрике.
+    Значения разных методов сравнивают с их собственными порогами.</p>
+    <p class="conclusion">Сдвиг целевого класса можно проверить после финиша,
+    когда известны результаты обеих половин. Возраст и темп доступны уже на 15-м км.</p>
+    <p><a href="evidently.html">Открыть подробный отчёт Evidently</a></p>
+    </section>
+    </main></body></html>

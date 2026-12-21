@@ -1,0 +1,67 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 5s
+
+tests:
+  - name: relative drop, pending, firing and recovery
+    interval: 5s
+    input_series:
+      - series: 'paceguard_f1{job="paceguard",sample="reference"}'
+        values: '0.80x5'
+      - series: 'paceguard_f1{job="paceguard",sample="current"}'
+        values: '0.80 0.69 0.69 0.69 0.79'
+    promql_expr_test:
+      - expr: 'count(ALERTS{alertname="PaceGuardF1Low",alertstate="pending"})'
+        eval_time: 10s
+        exp_samples:
+          - labels: '{}'
+            value: 1
+      - expr: 'count(ALERTS{alertname="PaceGuardF1Low",alertstate="firing"})'
+        eval_time: 15s
+        exp_samples:
+          - labels: '{}'
+            value: 1
+      - expr: 'ALERTS{alertname="PaceGuardF1Low"}'
+        eval_time: 20s
+        exp_samples: []
+
+  - name: one missing series, unavailable exporter and recovery
+    interval: 5s
+    input_series:
+      - series: 'up{job="paceguard"}'
+        values: '1x5 0x4 1'
+      - series: 'paceguard_f1{job="paceguard",sample="reference"}'
+        values: '0.52x10'
+      - series: 'paceguard_f1{job="paceguard",sample="current"}'
+        values: '_ _ _ _ _ 0.49x5'
+    promql_expr_test:
+      - expr: 'count(ALERTS{alertname="PaceGuardMetricsMissing",alertstate="firing"})'
+        eval_time: 20s
+        exp_samples:
+          - labels: '{}'
+            value: 1
+      - expr: 'ALERTS{alertname="PaceGuardMetricsMissing"}'
+        eval_time: 25s
+        exp_samples: []
+      - expr: 'count(ALERTS{alertname="PaceGuardMetricsMissing",alertstate="firing"})'
+        eval_time: 50s
+        exp_samples:
+          - labels: '{}'
+            value: 1
+      - expr: 'ALERTS{alertname="PaceGuardMetricsMissing"}'
+        eval_time: 55s
+        exp_samples: []
+
+  - name: exactly ten percent does not trigger an alert
+    interval: 5s
+    input_series:
+      - series: 'up{job="paceguard"}'
+        values: '1x3'
+      - series: 'paceguard_f1{job="paceguard",sample="reference"}'
+        values: '0.50x3'
+      - series: 'paceguard_f1{job="paceguard",sample="current"}'
+        values: '0.45x3'
+    promql_expr_test:
+      - expr: 'ALERTS'
+        eval_time: 15s
+        exp_samples: []

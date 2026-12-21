@@ -1,0 +1,42 @@
+# HELP paceguard_f1 F1 for runners with substantial second-half slowdown.
+# TYPE paceguard_f1 gauge
+paceguard_f1{sample="reference"} 0.5118916780234756
+paceguard_f1{sample="current"} 0.22059968847352024
+# HELP paceguard_precision Share of correct slowdown predictions among positive predictions.
+# TYPE paceguard_precision gauge
+paceguard_precision{sample="reference"} 0.442031736390555
+paceguard_precision{sample="current"} 0.1355749670934546
+# HELP paceguard_recall Share of actual slowdowns correctly predicted.
+# TYPE paceguard_recall gauge
+paceguard_recall{sample="reference"} 0.6079782790309106
+paceguard_recall{sample="current"} 0.591644908616188
+# HELP paceguard_positive_rate Share of actual slowdowns among all runners.
+# TYPE paceguard_positive_rate gauge
+paceguard_positive_rate{sample="reference"} 0.3415486678317937
+paceguard_positive_rate{sample="current"} 0.09398311739301139
+# HELP paceguard_dp_gap Absolute gap in positive prediction rates between sex groups.
+# TYPE paceguard_dp_gap gauge
+paceguard_dp_gap{sample="reference"} 0.15129187507064085
+paceguard_dp_gap{sample="current"} 0.19987583386001145
+# HELP paceguard_tpr_gap Absolute gap in true positive rates between sex groups.
+# TYPE paceguard_tpr_gap gauge
+paceguard_tpr_gap{sample="reference"} 0.11002489324871811
+paceguard_tpr_gap{sample="current"} 0.11419065442771004
+# HELP paceguard_rows Number of runners in this evaluation sample.
+# TYPE paceguard_rows gauge
+paceguard_rows{sample="reference"} 28037.0
+paceguard_rows{sample="current"} 20376.0
+# HELP paceguard_drift_detected Evidently drift flag.
+# TYPE paceguard_drift_detected gauge
+paceguard_drift_detected{column="age"} 1.0
+paceguard_drift_detected{column="pace_5"} 0.0
+paceguard_drift_detected{column="pace_10"} 0.0
+paceguard_drift_detected{column="pace_15"} 0.0
+paceguard_drift_detected{column="target"} 1.0
+# HELP paceguard_drift_score Evidently drift score.
+# TYPE paceguard_drift_score gauge
+paceguard_drift_score{column="age"} 0.3907952992772478
+paceguard_drift_score{column="pace_5"} 0.05520981863174001
+paceguard_drift_score{column="pace_10"} 0.06593848540777213
+paceguard_drift_score{column="pace_15"} 0.07903508702612509
+paceguard_drift_score{column="target"} 0.2172745165105097

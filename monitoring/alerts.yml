@@ -1,0 +1,25 @@
+groups:
+  - name: paceguard
+    rules:
+      - alert: PaceGuardF1Low
+        expr: |
+          paceguard_f1{job="paceguard",sample="current"}
+            < ignoring(sample) (0.90 * paceguard_f1{job="paceguard",sample="reference"})
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: 'F1 = {{ $value | printf "%.3f" }}. Падение более чем на 10% от исходного уровня.'
+          description: 'Проверьте сдвиги темпа и доли замедлившихся бегунов в отчёте Evidently.'
+      - alert: PaceGuardMetricsMissing
+        expr: |
+          up{job="paceguard"} == 0
+          or (up{job="paceguard"} unless on(job, instance)
+            (count by(job, instance) (paceguard_f1{job="paceguard",sample=~"reference|current"}) == 2))
+          or absent(up{job="paceguard"})
+        for: 20s
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Нет данных для сравнения F1.'
+          description: 'Проверьте /metrics, доступность экспортёра и файл reports/summary.json.'

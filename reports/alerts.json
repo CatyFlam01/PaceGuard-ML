@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "data": {
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "PaceGuardF1Low",
+          "instance": "127.0.0.1:8104",
+          "job": "paceguard",
+          "severity": "warning"
+        },
+        "annotations": {
+          "description": "Проверьте сдвиги темпа и доли замедлившихся бегунов в отчёте Evidently.",
+          "summary": "F1 = 0.221. Падение более чем на 10% от исходного уровня."
+        },
+        "state": "firing",
+        "activeAt": "2026-12-21T19:09:02.222164924Z",
+        "value": "2.2059968847352024e-01"
+      }
+    ]
+  }
+}

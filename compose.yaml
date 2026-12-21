@@ -1,0 +1,36 @@
+services:
+  exporter:
+    build: ./monitoring
+    ports:
+      - "127.0.0.1:8104:8104"
+    volumes:
+      - ./paceguard:/app/paceguard:ro
+      - ./reports:/app/reports:ro
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoring/prometheus.docker.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    depends_on:
+      - exporter
+
+  grafana:
+    image: grafana/grafana:11.6.1
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      PACEGUARD_PROMETHEUS_URL: http://prometheus:9090
+      PACEGUARD_DASHBOARD_DIR: /var/lib/grafana/dashboards
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ./monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus

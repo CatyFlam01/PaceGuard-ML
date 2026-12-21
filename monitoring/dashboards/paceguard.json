@@ -1,0 +1,885 @@
+{
+  "uid": "paceguard",
+  "title": "PaceGuard ML",
+  "description": "Сравнение прогноза замедлений на исходной и изменённой выборках. Каждый запрос читает результаты последнего расчёта.",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "refresh": "5s",
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "F1 до сдвига",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "paceguard-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "paceguard_f1{job=\"paceguard\",sample=\"reference\"}",
+          "legendFormat": "F1 до сдвига",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#49D6C1"
+          },
+          "decimals": 3,
+          "unit": "none",
+          "noValue": "Нет данных"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal",
+        "textMode": "value",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "F1 после сдвига",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "paceguard-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "paceguard_f1{job=\"paceguard\",sample=\"current\"}",
+          "legendFormat": "F1 после сдвига",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FFAC61"
+          },
+          "decimals": 3,
+          "unit": "none",
+          "noValue": "Нет данных"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal",
+        "textMode": "value",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Изменение F1",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "paceguard-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "paceguard_f1{job=\"paceguard\",sample=\"current\"} / ignoring(sample) (paceguard_f1{job=\"paceguard\",sample=\"reference\"} > 0) - 1",
+          "legendFormat": "Изменение F1",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "unit": "percentunit",
+          "noValue": "Нет данных",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#FA7184",
+                "value": null
+              },
+              {
+                "color": "#FFAC61",
+                "value": -0.1
+              },
+              {
+                "color": "#49D6C1",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal",
+        "textMode": "value",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      },
+      "description": "Относительное изменение F1 по сравнению с исходной выборкой. Падение более чем на 10% запускает проверку."
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Алерт по F1",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "paceguard-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max(ALERTS{alertname=\"PaceGuardMetricsMissing\"}) * 3 or max(ALERTS{alertname=\"PaceGuardF1Low\",alertstate=\"firing\"}) * 2 or max(ALERTS{alertname=\"PaceGuardF1Low\",alertstate=\"pending\"}) or (max(paceguard_f1{job=\"paceguard\",sample=\"current\"}) * 0)",
+          "legendFormat": "Алерт по F1",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#49D6C1"
+          },
+          "decimals": 0,
+          "unit": "none",
+          "noValue": "Нет данных",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Норма",
+                  "color": "#49D6C1"
+                },
+                "1": {
+                  "text": "Ожидание",
+                  "color": "#FFAC61"
+                },
+                "2": {
+                  "text": "Тревога",
+                  "color": "#FA7184"
+                },
+                "3": {
+                  "text": "Нет данных",
+                  "color": "#80BCFF"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal",
+        "textMode": "value",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      },
+      "description": "Prometheus сообщает о падении F1 более чем на 10% от исходного уровня в течение 10 секунд. Отдельное правило отслеживает недоступность метрик."
+    },
+    {
+      "id": 5,
+      "type": "bargauge",
+      "title": "Точность и полнота прогноза",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "paceguard-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "paceguard_precision{job=\"paceguard\",sample=\"reference\"}",
+          "legendFormat": "Precision  /  до",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "paceguard_precision{job=\"paceguard\",sample=\"current\"}",
+          "legendFormat": "Precision  /  после",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "paceguard_recall{job=\"paceguard\",sample=\"reference\"}",
+          "legendFormat": "Recall  /  до",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "D",
+          "expr": "paceguard_recall{job=\"paceguard\",sample=\"current\"}",
+          "legendFormat": "Recall  /  после",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "noValue": "Нет данных",
+          "unit": "percentunit",
+          "max": 1,
+          "decimals": 1
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#49D6C1"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Precision  /  до"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFAC61"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Precision  /  после"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#49D6C1"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Recall  /  до"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "D"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFAC61"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Recall  /  после"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "displayMode": "basic",
+        "valueMode": "color",
+        "orientation": "horizontal",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      },
+      "description": "Precision — доля верных предупреждений среди всех предупреждений. Recall — доля выявленных замедлений среди всех фактических."
+    },
+    {
+      "id": 6,
+      "type": "bargauge",
+      "title": "Разрывы между группами по полу",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "paceguard-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "paceguard_dp_gap{job=\"paceguard\",sample=\"reference\"} * 100",
+          "legendFormat": "Доля предупреждений  /  до",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "paceguard_dp_gap{job=\"paceguard\",sample=\"current\"} * 100",
+          "legendFormat": "Доля предупреждений  /  после",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "paceguard_tpr_gap{job=\"paceguard\",sample=\"reference\"} * 100",
+          "legendFormat": "Полнота  /  до",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "D",
+          "expr": "paceguard_tpr_gap{job=\"paceguard\",sample=\"current\"} * 100",
+          "legendFormat": "Полнота  /  после",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "noValue": "Нет данных",
+          "unit": "suffix: п. п.",
+          "decimals": 2
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#49D6C1"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Доля предупреждений  /  до"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFAC61"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Доля предупреждений  /  после"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#49D6C1"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Полнота  /  до"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "D"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFAC61"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Полнота  /  после"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "displayMode": "basic",
+        "valueMode": "color",
+        "orientation": "horizontal",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      },
+      "description": "Абсолютная разница между группами F и M в процентных пунктах. Диапазон шкалы зависит от наблюдаемых значений."
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Проверка распределений в Evidently",
+      "gridPos": {
+        "x": 0,
+        "y": 11,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "paceguard-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "paceguard_drift_detected{job=\"paceguard\"}",
+          "legendFormat": "Дрейф",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "column"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Показатель"
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "age": {
+                        "text": "Возраст"
+                      },
+                      "pace_5": {
+                        "text": "Темп на 5 км"
+                      },
+                      "pace_10": {
+                        "text": "Темп на 10 км"
+                      },
+                      "pace_15": {
+                        "text": "Темп на 15 км"
+                      },
+                      "target": {
+                        "text": "Фактическое замедление"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Результат"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "Стабильно",
+                        "color": "#49D6C1"
+                      },
+                      "1": {
+                        "text": "Обнаружен сдвиг",
+                        "color": "#FFAC61"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "column",
+                "Value"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "bargauge",
+      "title": "Фактическая доля замедлившихся",
+      "gridPos": {
+        "x": 12,
+        "y": 11,
+        "w": 12,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "paceguard-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "paceguard_positive_rate{job=\"paceguard\",sample=\"reference\"}",
+          "legendFormat": "До сдвига",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "paceguard_positive_rate{job=\"paceguard\",sample=\"current\"}",
+          "legendFormat": "После сдвига",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "noValue": "Нет данных",
+          "unit": "percentunit",
+          "max": 1,
+          "decimals": 1
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#49D6C1"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "До сдвига"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFAC61"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "После сдвига"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "displayMode": "basic",
+        "valueMode": "color",
+        "orientation": "horizontal",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      },
+      "description": "Доля положительного класса в каждой из двух выборок."
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "Участники до сдвига",
+      "gridPos": {
+        "x": 12,
+        "y": 15,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "paceguard-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "paceguard_rows{job=\"paceguard\",sample=\"reference\"}",
+          "legendFormat": "Участники до сдвига",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#49D6C1"
+          },
+          "decimals": 0,
+          "unit": "locale",
+          "noValue": "Нет данных"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal",
+        "textMode": "value",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "stat",
+      "title": "Участники после сдвига",
+      "gridPos": {
+        "x": 18,
+        "y": 15,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "paceguard-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "paceguard_rows{job=\"paceguard\",sample=\"current\"}",
+          "legendFormat": "Участники после сдвига",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FFAC61"
+          },
+          "decimals": 0,
+          "unit": "locale",
+          "noValue": "Нет данных"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal",
+        "textMode": "value",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    }
+  ]
+}
