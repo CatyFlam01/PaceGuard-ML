@@ -32,6 +32,7 @@ paceguard_drift_detected{column="age"} 1.0
 paceguard_drift_detected{column="pace_5"} 0.0
 paceguard_drift_detected{column="pace_10"} 0.0
 paceguard_drift_detected{column="pace_15"} 0.0
+paceguard_drift_detected{column="pace_change"} 1.0
 paceguard_drift_detected{column="target"} 1.0
 # HELP paceguard_drift_score Evidently drift score.
 # TYPE paceguard_drift_score gauge
@@ -39,4 +40,5 @@ paceguard_drift_score{column="age"} 0.3907952992772478
 paceguard_drift_score{column="pace_5"} 0.05520981863174001
 paceguard_drift_score{column="pace_10"} 0.06593848540777213
 paceguard_drift_score{column="pace_15"} 0.07903508702612509
+paceguard_drift_score{column="pace_change"} 0.11157617944515677
 paceguard_drift_score{column="target"} 0.2172745165105097

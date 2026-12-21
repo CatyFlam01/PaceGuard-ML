@@ -183,6 +183,10 @@
     "fpr_gap": 0.22076413496336217,
     "equalized_odds_gap": 0.22076413496336217
   },
+  "age_decision_changes": {
+    "added": 631,
+    "removed": 842
+  },
   "labels_only": {
     "rows": 20376,
     "positive_rate": 0.09398311739301139,
@@ -322,6 +326,12 @@
       "threshold": 0.1,
       "detected": false
     },
+    "pace_change": {
+      "score": 0.11157617944515677,
+      "method": "wasserstein",
+      "threshold": 0.1,
+      "detected": true
+    },
     "target": {
       "score": 0.2172745165105097,
       "method": "jensenshannon",
@@ -350,6 +360,12 @@
     },
     "pace_15": {
       "score": 0.9095691105088682,
+      "method": "wasserstein",
+      "threshold": 0.1,
+      "detected": true
+    },
+    "pace_change": {
+      "score": 0.29176235828995944,
       "method": "wasserstein",
       "threshold": 0.1,
       "detected": true

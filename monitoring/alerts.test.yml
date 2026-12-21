@@ -65,3 +65,30 @@ tests:
       - expr: 'ALERTS'
         eval_time: 15s
         exp_samples: []
+
+  - name: decimal boundary and a slightly larger drop
+    interval: 5s
+    input_series:
+      - series: 'up{job="paceguard"}'
+        values: '1x8'
+      - series: 'paceguard_f1{job="paceguard",sample="reference"}'
+        values: '0.80x8'
+      - series: 'paceguard_f1{job="paceguard",sample="current"}'
+        values: '0.72x3 0.719999x3 0.72'
+    promql_expr_test:
+      - expr: 'ALERTS'
+        eval_time: 15s
+        exp_samples: []
+      - expr: 'count(ALERTS{alertname="PaceGuardF1Low",alertstate="pending"})'
+        eval_time: 25s
+        exp_samples:
+          - labels: '{}'
+            value: 1
+      - expr: 'count(ALERTS{alertname="PaceGuardF1Low",alertstate="firing"})'
+        eval_time: 30s
+        exp_samples:
+          - labels: '{}'
+            value: 1
+      - expr: 'ALERTS'
+        eval_time: 40s
+        exp_samples: []

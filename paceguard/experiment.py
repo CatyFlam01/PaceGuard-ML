@@ -47,7 +47,8 @@ def drift(reference: pd.DataFrame, current: pd.DataFrame, out: Path) -> dict:
     from evidently import DataDefinition, Dataset, Report
     from evidently.metrics import ValueDrift
 
-    numeric = ["age", "pace_5", "pace_10", "pace_15"]
+    # Keep the drift report aligned with all inputs, including the pace ratio.
+    numeric = FEATURES.copy()
     definition = DataDefinition(
         numerical_columns=numeric, categorical_columns=["target"]
     )
@@ -92,11 +93,15 @@ def main() -> None:
     reference = nyc.loc[nyc.index % 2 == 0]
     current = simulate(reference, shift_age=True, shift_labels=True)
 
-    def measure(frame):
+    def predict(frame):
         prob = model.predict_proba(frame[FEATURES])[:, 1]
-        return evaluate(
-            frame.assign(probability=prob, prediction=(prob >= threshold).astype(int))
+        return frame.assign(
+            probability=prob, prediction=(prob >= threshold).astype(int)
         )
+
+    original = predict(reference)
+    older = predict(simulate(reference, shift_age=True, shift_labels=False))
+    changed = older.prediction - original.prediction
 
     summary = {
         "train_rows": len(train),
@@ -104,13 +109,19 @@ def main() -> None:
         "features": FEATURES,
         "seed": SEED,
         "decision_threshold": threshold,
-        "boston_2024": measure(boston[boston.Year == 2024]),
+        "boston_2024": evaluate(predict(boston[boston.Year == 2024])),
         "nyc_valid_rows": len(nyc),
         "reserved": len(nyc) - len(reference),
-        "reference": measure(reference),
-        "age_only": measure(simulate(reference, shift_age=True, shift_labels=False)),
-        "labels_only": measure(simulate(reference, shift_age=False, shift_labels=True)),
-        "current": measure(current),
+        "reference": evaluate(original),
+        "age_only": evaluate(older),
+        "age_decision_changes": {
+            "added": int((changed == 1).sum()),
+            "removed": int((changed == -1).sum()),
+        },
+        "labels_only": evaluate(
+            predict(simulate(reference, shift_age=False, shift_labels=True))
+        ),
+        "current": evaluate(predict(current)),
     }
     for key in ("boston_2024", "reference", "age_only", "labels_only", "current"):
         print(key, summary[key]["rows"], "F1", round(summary[key]["f1"], 5), flush=True)

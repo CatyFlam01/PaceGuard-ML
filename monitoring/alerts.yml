@@ -2,9 +2,10 @@ groups:
   - name: paceguard
     rules:
       - alert: PaceGuardF1Low
+        # Allow for floating-point rounding at exactly -10% (e.g. 0.80 -> 0.72).
         expr: |
           paceguard_f1{job="paceguard",sample="current"}
-            < ignoring(sample) (0.90 * paceguard_f1{job="paceguard",sample="reference"})
+            < ignoring(sample) ((0.90 - 1e-12) * paceguard_f1{job="paceguard",sample="reference"})
         for: 10s
         labels:
           severity: warning

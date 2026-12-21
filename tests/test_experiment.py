@@ -62,8 +62,21 @@ def test_submitted_evidence_agrees():
         assert sample["f1"] == pytest.approx(
             2 * counts["tp"] / (2 * counts["tp"] + counts["fp"] + counts["fn"])
         )
-    for column in ("age", "target"):
-        assert result["drift"][column]["detected"]
+    for key in ("drift", "external_drift"):
+        assert set(result[key]) == {*FEATURES, "target"}
+        for item in result[key].values():
+            assert item["detected"] == (item["score"] >= item["threshold"])
+    assert {k for k, v in result["drift"].items() if v["detected"]} == {
+        "age",
+        "target",
+        "pace_change",
+    }
+    original = result["reference"]["confusion"]
+    older = result["age_only"]["confusion"]
+    changes = result["age_decision_changes"]
+    assert (older["tp"] + older["fp"]) - (original["tp"] + original["fp"]) == (
+        changes["added"] - changes["removed"]
+    )
     assert result["current"]["f1"] < 0.9 * result["reference"]["f1"]
     alerts = json.loads((report / "alerts.json").read_text(encoding="utf-8"))["data"][
         "alerts"

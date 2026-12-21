@@ -149,9 +149,10 @@ def _fairness(before: dict, after: dict) -> str:
 def _drift(metrics: dict) -> str:
     labels = {
         "age": "Возраст",
-        "pace_5": "Темп на 5 км",
-        "pace_10": "Темп на 10 км",
-        "pace_15": "Темп на 15 км",
+        "pace_5": "Темп на 0–5 км",
+        "pace_10": "Темп на 5–10 км",
+        "pace_15": "Темп на 10–15 км",
+        "pace_change": "Изменение темпа",
         "target": "Класс замедления",
     }
     methods = {
@@ -179,8 +180,9 @@ def _drift(metrics: dict) -> str:
     <th>Порог</th><th>Результат</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
     <p class="legend">Чем больше расстояние, тем сильнее сдвиг по выбранной метрике.
     Значения разных методов сравнивают с их собственными порогами.</p>
-    <p class="conclusion">Сдвиг целевого класса можно проверить после финиша,
-    когда известны результаты обеих половин. Возраст и темп доступны уже на 15-м км.</p>
+    <p class="conclusion">Темп на отдельных отрезках остался в пределах порога,
+    а отношение темпа на третьем отрезке к первому изменилось. Этот показатель доступен уже
+    на 15-м км. Долю замедлений можно проверить только после финиша.</p>
     <p><a href="evidently.html">Открыть подробный отчёт Evidently</a></p>
     </section>"""
 
@@ -201,6 +203,7 @@ def _scenarios(summary: dict) -> str:
             f"<td>{_number(result['recall'])}</td><td>{_number(result['f1'])}</td></tr>"
         )
     base = summary["reference"]["f1"]
+    changes = summary["age_decision_changes"]
     loss = 1 - summary["current"]["f1"] / base
     return f"""
     <section id="scenarios">
@@ -212,6 +215,8 @@ def _scenarios(summary: dict) -> str:
     <th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
     <p class="legend">Для изменения баланса классов я случайно оставил 20% случаев замедления
     и все остальные наблюдения. Три симуляции используют данные контрольной группы.</p>
+    <p>При сдвиге только возраста F1 изменился мало, но модель добавила
+    {_number(changes["added"], 0)} предупреждение и сняла {_number(changes["removed"], 0)}.</p>
     <p class="conclusion">При двух сдвигах F1 снизился на <b>{_percent(loss)}</b> относительно контроля.
     Основная потеря точности проявилась при уменьшении доли замедлений.
     Prometheus подаёт сигнал, если F1 держится ниже {_number(0.9 * base, 4)} в течение 10 секунд.</p>

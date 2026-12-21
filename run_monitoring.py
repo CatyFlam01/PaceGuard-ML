@@ -26,6 +26,8 @@ PROM_URL = "http://127.0.0.1:9090"
 GRAFANA_URL = "http://127.0.0.1:3000"
 DASHBOARD_URL = GRAFANA_URL + "/d/paceguard/paceguard-ml?kiosk&refresh=5s"
 METRICS_URL = "http://127.0.0.1:8104/metrics"
+# Same relative tolerance as monitoring/alerts.yml at the strict 10% boundary.
+F1_RATIO_LIMIT = 0.90 - 1e-12
 LOCAL_HTTP = build_opener(ProxyHandler({}))
 
 
@@ -88,7 +90,7 @@ def wait_ready(processes: dict[str, subprocess.Popen]) -> dict:
             }
             if "reference" in scores and "current" in scores:
                 alerts = json.loads(fetch(PROM_URL + "/api/v1/alerts"))
-                expected = scores["current"] < 0.9 * scores["reference"]
+                expected = scores["current"] < F1_RATIO_LIMIT * scores["reference"]
                 if f1_firing(alerts) == expected:
                     return alerts
                 detail = "ожидание смены состояния PaceGuardF1Low"
@@ -182,7 +184,7 @@ def main() -> None:
                 webbrowser.open(DASHBOARD_URL)
             while True:
                 time.sleep(3)
-                fetch(METRICS_URL)
+                # Prometheus must keep running to detect an exporter outage.
                 fetch(PROM_URL + "/-/ready")
                 fetch(GRAFANA_URL + "/api/health")
     except KeyboardInterrupt:
