@@ -1,0 +1,50 @@
+{
+  "airflow": "2.10.5",
+  "schedule": "@daily",
+  "dag_id": "paceguard_retraining",
+  "run_id": "scheduled__2026-12-29T00:00:00+00:00",
+  "run_type": "scheduled",
+  "external_trigger": false,
+  "state": "success",
+  "start_date": "2026-12-30 12:15:04.781357",
+  "end_date": "2026-12-30 12:17:16.692188",
+  "duration_seconds": 131.911,
+  "tasks": {
+    "drift_sensor": "success",
+    "ensure_production": "success",
+    "evaluate_and_promote": "success",
+    "flask_ab": "success",
+    "pycaret_cv": "success",
+    "validate_and_stage": "success"
+  },
+  "data_sha256": "0c4b0f672f94c841403b3dfad678cd3014c590db1b2dc7efd98bead3f6207dbb",
+  "experiment_id": "paceguard-0c0a26431f28",
+  "n": 28100,
+  "decision": "keep",
+  "checks": {
+    "sample_size": true,
+    "allocation": true,
+    "value": true,
+    "accuracy": true,
+    "recall": false
+  },
+  "before": {
+    "2": "Staging",
+    "1": "Production"
+  },
+  "after": {
+    "2": "Staging",
+    "1": "Production"
+  },
+  "primary": {
+    "delta": 0.019556984340552447,
+    "delta_per_1000": 19.556984340552447,
+    "ci95": [
+      0.002160809588627313,
+      0.03695315909247758
+    ],
+    "t": 2.203509560200463,
+    "df": 28077.819562290875,
+    "p_value": 0.0275669422553474
+  }
+}

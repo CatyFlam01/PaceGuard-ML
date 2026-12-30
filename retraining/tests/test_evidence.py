@@ -68,3 +68,18 @@ def test_airflow_matches_local_trial():
         assert dag[key] == replay[key]
     assert dag["primary"]["delta"] == pytest.approx(replay["primary"]["delta"])
     assert dag["primary"]["p_value"] == pytest.approx(replay["primary"]["p_value"])
+
+    scheduled = read_json(REPORTS / "scheduler.json")
+    assert scheduled["schedule"] == dag["schedule"]
+    assert scheduled["run_type"] == "scheduled" and not scheduled["external_trigger"]
+    assert scheduled["state"] == "success"
+    assert scheduled["tasks"] == dag["runs"][1]["tasks"]
+    assert scheduled["data_sha256"] == replay["data"]["sha256"]
+    assert scheduled["experiment_id"] not in (
+        dag["experiment_id"],
+        replay["experiment_id"],
+    )
+    for key in ["n", "decision", "before", "after", "checks"]:
+        assert scheduled[key] == replay[key]
+    for key in ["delta", "p_value"]:
+        assert scheduled["primary"][key] == pytest.approx(replay["primary"][key])
