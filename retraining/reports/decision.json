@@ -1,0 +1,169 @@
+{
+  "experiment_id": "paceguard-9ac58fbd03cd",
+  "n": 28100,
+  "share_b": 0.5,
+  "arms": {
+    "A": {
+      "version": "1",
+      "threshold": 0.3275013019292474,
+      "n": 14020,
+      "accuracy": 0.604493580599144,
+      "precision": 0.44550639741020504,
+      "recall": 0.597354278627532,
+      "f1": 0.5103752759381899,
+      "roc_auc": 0.6420434178019092,
+      "confusion_matrix": [
+        [
+          5585,
+          3597
+        ],
+        [
+          1948,
+          2890
+        ]
+      ],
+      "value_per_request": -0.18937232524964337,
+      "value_total": -2655,
+      "conversion_rate": 0.20613409415121256,
+      "engagement_rate": 0.46269614835948647,
+      "prevalence": 0.34507845934379455
+    },
+    "B": {
+      "version": "2",
+      "threshold": 0.3333333333333333,
+      "n": 14080,
+      "accuracy": 0.6302556818181818,
+      "precision": 0.47239469709682835,
+      "recall": 0.5771990978060283,
+      "f1": 0.5195644149132521,
+      "roc_auc": 0.6711341865481412,
+      "confusion_matrix": [
+        [
+          6059,
+          3144
+        ],
+        [
+          2062,
+          2815
+        ]
+      ],
+      "value_per_request": -0.16981534090909092,
+      "value_total": -2391,
+      "conversion_rate": 0.19992897727272727,
+      "engagement_rate": 0.4232244318181818,
+      "prevalence": 0.3463778409090909
+    }
+  },
+  "primary": {
+    "delta": 0.019556984340552447,
+    "delta_per_1000": 19.556984340552447,
+    "ci95": [
+      0.002160809588627313,
+      0.03695315909247758
+    ],
+    "t": 2.203509560200463,
+    "df": 28077.819562290875,
+    "p_value": 0.0275669422553474
+  },
+  "accuracy_test": {
+    "delta": 0.02576210121903777,
+    "method": "χ² Пирсона",
+    "statistic": 19.737686376330426,
+    "p_value": 8.883219964347514e-06
+  },
+  "srm": {
+    "method": "χ² Пирсона",
+    "statistic": 0.12811387900355872,
+    "p_value": 0.7203957054527663
+  },
+  "checks": {
+    "sample_size": true,
+    "allocation": true,
+    "value": true,
+    "accuracy": true,
+    "recall": false
+  },
+  "promote": false,
+  "decision": "keep",
+  "policy": {
+    "alpha": 0.05,
+    "srm_alpha": 0.01,
+    "min_per_arm": 500,
+    "value_matrix": [
+      [
+        0,
+        -1
+      ],
+      [
+        -1,
+        1
+      ]
+    ]
+  },
+  "period_utc": [
+    "2026-12-30T11:44:41.761172+00:00",
+    "2026-12-30T11:46:00.970115+00:00"
+  ],
+  "data": {
+    "sha256": "0c4b0f672f94c841403b3dfad678cd3014c590db1b2dc7efd98bead3f6207dbb",
+    "counts": {
+      "reference": 39610,
+      "calibration": 26028,
+      "stable": 25262,
+      "current": 20000,
+      "holdout": 8037,
+      "replay": 28100
+    },
+    "sources": {
+      "boston.csv.gz": "f87f8220480b93b99efc19dcce1c660672445f0f67f396001e5e7365823c025b",
+      "nyc.csv": "6ba743c7147c6942ac0799fe93f7dd8a8c45ea720c3da5d8e25b9339f29a89e3"
+    },
+    "seed": 42
+  },
+  "before": {
+    "2": "Staging",
+    "1": "Production"
+  },
+  "candidate": {
+    "run_id": "5ba741c8548048aca771a5b66058e198",
+    "parent_run_id": "a40e2508faf84907be5facf40b42416e",
+    "metrics": {
+      "auc": 0.6710848282919534,
+      "threshold": 0.3333333333333333,
+      "f1": 0.5172801800353641,
+      "accuracy": 0.6263531168346398,
+      "recall": 0.5808664259927798
+    },
+    "winner": "gbc",
+    "training_window": "current",
+    "threshold": 0.3333333333333333,
+    "models_logged": 5,
+    "gate": {
+      "min_auc": 0.6,
+      "min_recall": 0.45
+    },
+    "version": "2",
+    "stages": {
+      "2": "Staging",
+      "1": "Production"
+    }
+  },
+  "baseline": {
+    "run_id": "b55727801fff44e191031da9f3956543",
+    "version": "1",
+    "metrics": {
+      "auc": 0.6428196748503555,
+      "threshold": 0.3275013019292474,
+      "f1": 0.5077924042971705,
+      "accuracy": 0.5952469827049894,
+      "recall": 0.6057761732851985
+    },
+    "threshold": 0.3275013019292474
+  },
+  "journal_sha256": "b46771f2063d46a792af7a9319d8e72048d9eedb51d8d669eb1f9e997bf098eb",
+  "ab_run": "bc35fab35a984aada91f0d6b52f31cdd",
+  "after": {
+    "2": "Staging",
+    "1": "Production"
+  }
+}

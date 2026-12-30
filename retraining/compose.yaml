@@ -1,0 +1,61 @@
+x-runtime: &runtime
+  build: .
+  image: paceguard-retraining:local
+
+services:
+  check:
+    <<: *runtime
+    profiles: ["check"]
+    command:
+      - bash
+      - -ec
+      - |
+        airflow db migrate
+        python scripts/check_airflow.py
+    volumes:
+      - ./data:/opt/paceguard/data:ro
+
+  scheduler:
+    <<: *runtime
+    command: ["bash", "-ec", "airflow db migrate && exec airflow scheduler"]
+    environment:
+      PSI_THRESHOLD: ${PSI_THRESHOLD:-0.20}
+      MIN_AUC: ${MIN_AUC:-0.60}
+      MIN_RECALL: ${MIN_RECALL:-0.45}
+      SHARE_B: ${SHARE_B:-0.50}
+    volumes:
+      - ./data:/opt/paceguard/data:ro
+      - models:/opt/paceguard/.state
+      - scheduler:/opt/airflow
+
+  api:
+    <<: *runtime
+    profiles: ["serve"]
+    entrypoint: ["/opt/ml/bin/python", "app.py"]
+    ports: ["127.0.0.1:5001:5001"]
+    environment:
+      HOST: 0.0.0.0
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      SHARE_B: ${SHARE_B:-0.50}
+    volumes:
+      - models:/opt/paceguard/.state
+
+  tracking:
+    <<: *runtime
+    profiles: ["serve"]
+    entrypoint:
+      - /opt/ml/bin/python
+      - -m
+      - mlflow
+      - ui
+      - --backend-store-uri
+      - sqlite:////opt/paceguard/.state/mlflow.db
+      - --host
+      - 0.0.0.0
+    ports: ["127.0.0.1:5000:5000"]
+    volumes:
+      - models:/opt/paceguard/.state
+
+volumes:
+  models:
+  scheduler:

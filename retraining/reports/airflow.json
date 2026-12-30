@@ -1,0 +1,80 @@
+{
+  "airflow": "2.10.5",
+  "dag_id": "paceguard_retraining",
+  "schedule": "@daily",
+  "runs": [
+    {
+      "id": "manual__2026-01-01T00:00:00+00:00",
+      "scenario": "stable",
+      "state": "success",
+      "tasks": {
+        "ensure_production": "success",
+        "drift_sensor": "skipped",
+        "pycaret_cv": "skipped",
+        "validate_and_stage": "skipped",
+        "flask_ab": "skipped",
+        "evaluate_and_promote": "skipped"
+      },
+      "max_psi": 0.061741252094967856,
+      "threshold": 0.2,
+      "retrain": false,
+      "consumed": false
+    },
+    {
+      "id": "manual__2026-01-02T00:00:00+00:00",
+      "scenario": "current",
+      "state": "success",
+      "tasks": {
+        "ensure_production": "success",
+        "drift_sensor": "success",
+        "pycaret_cv": "success",
+        "validate_and_stage": "success",
+        "flask_ab": "success",
+        "evaluate_and_promote": "success"
+      },
+      "max_psi": 0.7842539683525758,
+      "threshold": 0.2,
+      "retrain": true,
+      "consumed": false
+    },
+    {
+      "id": "manual__2026-01-03T00:00:00+00:00",
+      "scenario": "current",
+      "state": "success",
+      "tasks": {
+        "ensure_production": "success",
+        "drift_sensor": "skipped",
+        "pycaret_cv": "skipped",
+        "validate_and_stage": "skipped",
+        "flask_ab": "skipped",
+        "evaluate_and_promote": "skipped"
+      },
+      "max_psi": 0.7842539683525758,
+      "threshold": 0.2,
+      "retrain": false,
+      "consumed": true
+    }
+  ],
+  "experiment_id": "paceguard-5a9f59872e81",
+  "n": 28100,
+  "decision": "keep",
+  "before": {
+    "2": "Staging",
+    "1": "Production"
+  },
+  "after": {
+    "2": "Staging",
+    "1": "Production"
+  },
+  "primary": {
+    "delta": 0.019556984340552447,
+    "delta_per_1000": 19.556984340552447,
+    "ci95": [
+      0.002160809588627313,
+      0.03695315909247758
+    ],
+    "t": 2.203509560200463,
+    "df": 28077.819562290875,
+    "p_value": 0.0275669422553474
+  }
+}

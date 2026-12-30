@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "user_id": "1",
+  "routes": [
+    {
+      "share_b": 0.3,
+      "arm": "A",
+      "version": "1",
+      "prediction": 1,
+      "probability": 0.47901532544470643,
+      "threshold": 0.3275013019292474
+    },
+    {
+      "share_b": 0.5,
+      "arm": "B",
+      "version": "2",
+      "prediction": 1,
+      "probability": 0.40899019868304015,
+      "threshold": 0.3333333333333333
+    }
+  ],
+  "logged": 2
+}

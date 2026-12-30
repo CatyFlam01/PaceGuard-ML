@@ -1,0 +1,12 @@
+.state*/
+.env
+data/windows.*
+mlruns/
+mlartifacts/
+catboost_info/
+logs.log
+*.db
+*.pkl
+*.cbm
+*.sqlite*
+*.log

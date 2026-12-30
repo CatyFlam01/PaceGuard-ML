@@ -1,0 +1,1045 @@
+{
+  "data": {
+    "sha256": "0c4b0f672f94c841403b3dfad678cd3014c590db1b2dc7efd98bead3f6207dbb",
+    "counts": {
+      "reference": 39610,
+      "calibration": 26028,
+      "stable": 25262,
+      "current": 20000,
+      "holdout": 8037,
+      "replay": 28100
+    },
+    "sources": {
+      "boston.csv.gz": "f87f8220480b93b99efc19dcce1c660672445f0f67f396001e5e7365823c025b",
+      "nyc.csv": "6ba743c7147c6942ac0799fe93f7dd8a8c45ea720c3da5d8e25b9339f29a89e3"
+    },
+    "seed": 42
+  },
+  "windows": {
+    "calibration": {
+      "n": 26028
+    },
+    "current": {
+      "n": 20000,
+      "drift": true,
+      "max_psi": 0.7842539683525759,
+      "threshold": 0.2,
+      "psi": {
+        "age": 0.15767090671365216,
+        "pace_5": 0.7842539683525759,
+        "pace_10": 0.6355802134545631,
+        "pace_15": 0.6729349512606617,
+        "pace_change": 0.04277684483832158
+      },
+      "bins": {
+        "age": [
+          {
+            "bin": "< 18.0",
+            "reference_count": 0,
+            "current_count": 0,
+            "reference_share": 9.99998000004e-07,
+            "current_share": 9.999990000009998e-07,
+            "contribution": 9.999954996715715e-19
+          },
+          {
+            "bin": "[18.0, 28.0]",
+            "reference_count": 4314,
+            "current_count": 3925,
+            "reference_share": 0.10891167311328595,
+            "current_share": 0.19624980375019624,
+            "contribution": 0.05142915790854807
+          },
+          {
+            "bin": "(28.0, 33.0]",
+            "reference_count": 4084,
+            "current_count": 3586,
+            "reference_share": 0.10310507023520164,
+            "current_share": 0.17929982070017927,
+            "contribution": 0.042159379322973936
+          },
+          {
+            "bin": "(33.0, 37.0]",
+            "reference_count": 3865,
+            "current_count": 2234,
+            "reference_share": 0.09757617445128655,
+            "current_share": 0.11169988830011168,
+            "contribution": 0.0019092769232422798
+          },
+          {
+            "bin": "(37.0, 41.0]",
+            "reference_count": 4643,
+            "current_count": 2112,
+            "reference_share": 0.11721763983889352,
+            "current_share": 0.10559989440010559,
+            "contribution": 0.001212602239603319
+          },
+          {
+            "bin": "(41.0, 44.0]",
+            "reference_count": 3327,
+            "current_count": 1354,
+            "reference_share": 0.08399377293646323,
+            "current_share": 0.06769993230006768,
+            "contribution": 0.0035138886839662796
+          },
+          {
+            "bin": "(44.0, 47.0]",
+            "reference_count": 4100,
+            "current_count": 1341,
+            "reference_share": 0.10350900782672054,
+            "current_share": 0.06704993295006705,
+            "contribution": 0.015831297094365183
+          },
+          {
+            "bin": "(47.0, 50.0]",
+            "reference_count": 3405,
+            "current_count": 1247,
+            "reference_share": 0.08596296869511791,
+            "current_share": 0.062349937650062345,
+            "contribution": 0.007583417833270194
+          },
+          {
+            "bin": "(50.0, 55.0]",
+            "reference_count": 4640,
+            "current_count": 1764,
+            "reference_share": 0.11714190154048373,
+            "current_share": 0.08819991180008818,
+            "contribution": 0.008213159891117046
+          },
+          {
+            "bin": "(55.0, 60.0]",
+            "reference_count": 3690,
+            "current_count": 1226,
+            "reference_share": 0.09315810704404849,
+            "current_share": 0.06129993870006129,
+            "contribution": 0.013333257755818029
+          },
+          {
+            "bin": "(60.0, 82.0]",
+            "reference_count": 3542,
+            "current_count": 1207,
+            "reference_share": 0.08942168432249857,
+            "current_share": 0.060349939650060344,
+            "contribution": 0.011431104754871057
+          },
+          {
+            "bin": "> 82.0",
+            "reference_count": 0,
+            "current_count": 4,
+            "reference_share": 9.99998000004e-07,
+            "current_share": 0.00019999980000019998,
+            "contribution": 0.0010543643058767626
+          }
+        ],
+        "pace_5": [
+          {
+            "bin": "< 173.8",
+            "reference_count": 0,
+            "current_count": 7,
+            "reference_share": 9.999980000039998e-07,
+            "current_share": 0.00034999965000035,
+            "contribution": 0.0020444169813551454
+          },
+          {
+            "bin": "[173.8, 244.2]",
+            "reference_count": 4001,
+            "current_count": 691,
+            "reference_share": 0.10100964397919726,
+            "current_share": 0.03454996545003455,
+            "contribution": 0.0712985709714152
+          },
+          {
+            "bin": "(244.2, 257.0]",
+            "reference_count": 3958,
+            "current_count": 572,
+            "reference_share": 0.0999240617019902,
+            "current_share": 0.028599971400028602,
+            "contribution": 0.08922677908833022
+          },
+          {
+            "bin": "(257.0, 271.4]",
+            "reference_count": 3964,
+            "current_count": 736,
+            "reference_share": 0.10007553829880979,
+            "current_share": 0.036799963200036805,
+            "contribution": 0.06330268480028235
+          },
+          {
+            "bin": "(271.4, 282.8]",
+            "reference_count": 3922,
+            "current_count": 786,
+            "reference_share": 0.09901520212107266,
+            "current_share": 0.039299960700039306,
+            "contribution": 0.055179861445270144
+          },
+          {
+            "bin": "(282.8, 294.0]",
+            "reference_count": 4006,
+            "current_count": 984,
+            "reference_share": 0.10113587447654693,
+            "current_share": 0.04919995080004921,
+            "contribution": 0.0374235869943589
+          },
+          {
+            "bin": "(294.0, 306.0]",
+            "reference_count": 3975,
+            "current_count": 1193,
+            "reference_share": 0.10035324539297905,
+            "current_share": 0.05964994035005965,
+            "contribution": 0.02117399225744975
+          },
+          {
+            "bin": "(306.0, 319.6]",
+            "reference_count": 3901,
+            "current_count": 1469,
+            "reference_share": 0.09848503403220407,
+            "current_share": 0.07344992655007346,
+            "contribution": 0.007342814430278658
+          },
+          {
+            "bin": "(319.6, 338.0]",
+            "reference_count": 3993,
+            "current_count": 2304,
+            "reference_share": 0.1008076751834378,
+            "current_share": 0.11519988480011521,
+            "contribution": 0.001920701580979306
+          },
+          {
+            "bin": "(338.0, 367.8]",
+            "reference_count": 3937,
+            "current_count": 3474,
+            "reference_share": 0.09939389361312163,
+            "current_share": 0.17369982630017372,
+            "contribution": 0.04148039480073718
+          },
+          {
+            "bin": "(367.8, 1704.6]",
+            "reference_count": 3953,
+            "current_count": 7784,
+            "reference_share": 0.09979783120464054,
+            "current_share": 0.38919961080038923,
+            "contribution": 0.393860165002119
+          },
+          {
+            "bin": "> 1704.6",
+            "reference_count": 0,
+            "current_count": 0,
+            "reference_share": 9.999980000039998e-07,
+            "current_share": 9.99999000001e-07,
+            "contribution": 9.999955005391748e-19
+          }
+        ],
+        "pace_10": [
+          {
+            "bin": "< 176.2",
+            "reference_count": 0,
+            "current_count": 13,
+            "reference_share": 9.99998000004e-07,
+            "current_share": 0.00065,
+            "contribution": 0.004203556374468028
+          },
+          {
+            "bin": "[176.2, 243.8]",
+            "reference_count": 3979,
+            "current_count": 759,
+            "reference_share": 0.10045422979085879,
+            "current_share": 0.03795,
+            "contribution": 0.0608436608513063
+          },
+          {
+            "bin": "(243.8, 257.0]",
+            "reference_count": 3995,
+            "current_count": 732,
+            "reference_share": 0.1008581673823777,
+            "current_share": 0.0366,
+            "contribution": 0.06513638415190195
+          },
+          {
+            "bin": "(257.0, 271.8]",
+            "reference_count": 3922,
+            "current_count": 757,
+            "reference_share": 0.09901520212107268,
+            "current_share": 0.03785,
+            "contribution": 0.05881905269641279
+          },
+          {
+            "bin": "(271.8, 283.8]",
+            "reference_count": 3971,
+            "current_count": 916,
+            "reference_share": 0.10025226099509933,
+            "current_share": 0.0458,
+            "contribution": 0.04265820229631263
+          },
+          {
+            "bin": "(283.8, 295.0]",
+            "reference_count": 4011,
+            "current_count": 1091,
+            "reference_share": 0.10126210497389661,
+            "current_share": 0.05455,
+            "contribution": 0.028895853175604
+          },
+          {
+            "bin": "(295.0, 307.0]",
+            "reference_count": 3916,
+            "current_count": 1211,
+            "reference_share": 0.09886372552425307,
+            "current_share": 0.06055,
+            "contribution": 0.018784182166227677
+          },
+          {
+            "bin": "(307.0, 321.6]",
+            "reference_count": 3966,
+            "current_count": 1677,
+            "reference_share": 0.10012603049774968,
+            "current_share": 0.08385,
+            "contribution": 0.0028873712148996685
+          },
+          {
+            "bin": "(321.6, 340.6]",
+            "reference_count": 3933,
+            "current_count": 2678,
+            "reference_share": 0.09929290921524192,
+            "current_share": 0.1339,
+            "contribution": 0.010348180859660324
+          },
+          {
+            "bin": "(340.6, 374.2]",
+            "reference_count": 3959,
+            "current_count": 3245,
+            "reference_share": 0.09994930780146015,
+            "current_share": 0.16225,
+            "contribution": 0.03018314156588635
+          },
+          {
+            "bin": "(374.2, 687.6]",
+            "reference_count": 3958,
+            "current_count": 6894,
+            "reference_share": 0.09992406170199022,
+            "current_share": 0.3447,
+            "contribution": 0.3030972224229079
+          },
+          {
+            "bin": "> 687.6",
+            "reference_count": 0,
+            "current_count": 27,
+            "reference_share": 9.99998000004e-07,
+            "current_share": 0.00135,
+            "contribution": 0.009723405678975406
+          }
+        ],
+        "pace_15": [
+          {
+            "bin": "< 179.6",
+            "reference_count": 0,
+            "current_count": 13,
+            "reference_share": 9.99998000004e-07,
+            "current_share": 0.00065,
+            "contribution": 0.004203556374468028
+          },
+          {
+            "bin": "[179.6, 244.6]",
+            "reference_count": 3987,
+            "current_count": 700,
+            "reference_share": 0.10065619858661824,
+            "current_share": 0.035,
+            "contribution": 0.06935675752071331
+          },
+          {
+            "bin": "(244.6, 258.6]",
+            "reference_count": 3970,
+            "current_count": 718,
+            "reference_share": 0.1002270148956294,
+            "current_share": 0.0359,
+            "contribution": 0.06604457620544456
+          },
+          {
+            "bin": "(258.6, 273.6]",
+            "reference_count": 3938,
+            "current_count": 754,
+            "reference_share": 0.09941913971259159,
+            "current_share": 0.0377,
+            "contribution": 0.05984809641074052
+          },
+          {
+            "bin": "(273.6, 285.8]",
+            "reference_count": 3994,
+            "current_count": 872,
+            "reference_share": 0.10083292128290776,
+            "current_share": 0.0436,
+            "contribution": 0.047984524872563036
+          },
+          {
+            "bin": "(285.8, 297.2]",
+            "reference_count": 3950,
+            "current_count": 1082,
+            "reference_share": 0.09972209290623077,
+            "current_share": 0.0541,
+            "contribution": 0.027900330539156137
+          },
+          {
+            "bin": "(297.2, 310.6]",
+            "reference_count": 3955,
+            "current_count": 1294,
+            "reference_share": 0.09984832340358042,
+            "current_share": 0.0647,
+            "contribution": 0.015250543547057542
+          },
+          {
+            "bin": "(310.6, 325.6]",
+            "reference_count": 3954,
+            "current_count": 1563,
+            "reference_share": 0.0998230773041105,
+            "current_share": 0.07815,
+            "contribution": 0.005304904724142653
+          },
+          {
+            "bin": "(325.6, 346.2]",
+            "reference_count": 3979,
+            "current_count": 2780,
+            "reference_share": 0.10045422979085879,
+            "current_share": 0.139,
+            "contribution": 0.012518576642123849
+          },
+          {
+            "bin": "(346.2, 382.8]",
+            "reference_count": 3929,
+            "current_count": 3366,
+            "reference_share": 0.0991919248173622,
+            "current_share": 0.1683,
+            "contribution": 0.03653685146533288
+          },
+          {
+            "bin": "(382.8, 638.4]",
+            "reference_count": 3954,
+            "current_count": 6771,
+            "reference_share": 0.0998230773041105,
+            "current_share": 0.33855,
+            "contribution": 0.2915506017855363
+          },
+          {
+            "bin": "> 638.4",
+            "reference_count": 0,
+            "current_count": 87,
+            "reference_share": 9.99998000004e-07,
+            "current_share": 0.00435,
+            "contribution": 0.03643563117338293
+          }
+        ],
+        "pace_change": [
+          {
+            "bin": "< -0.7578317493840196",
+            "reference_count": 0,
+            "current_count": 0,
+            "reference_share": 9.999980000039998e-07,
+            "current_share": 9.99999000001e-07,
+            "contribution": 9.999955005391748e-19
+          },
+          {
+            "bin": "[-0.7578317493840196, -0.02684563758389258]",
+            "reference_count": 3963,
+            "current_count": 3334,
+            "reference_share": 0.10005029219933985,
+            "current_share": 0.1666998333001667,
+            "contribution": 0.0340260442384036
+          },
+          {
+            "bin": "(-0.02684563758389258, -0.013372956909360911]",
+            "reference_count": 3959,
+            "current_count": 2136,
+            "reference_share": 0.09994930780146014,
+            "current_share": 0.10679989320010681,
+            "contribution": 0.00045415127700374657
+          },
+          {
+            "bin": "(-0.013372956909360911, -0.004824259131633313]",
+            "reference_count": 3961,
+            "current_count": 1735,
+            "reference_share": 0.0999998000004,
+            "current_share": 0.08674991325008675,
+            "contribution": 0.0018833225677338937
+          },
+          {
+            "bin": "(-0.004824259131633313, 0.0026684456304202353]",
+            "reference_count": 3962,
+            "current_count": 1798,
+            "reference_share": 0.10002504609986992,
+            "current_share": 0.0898999101000899,
+            "contribution": 0.0010805917151507469
+          },
+          {
+            "bin": "(0.0026684456304202353, 0.01030927835051565]",
+            "reference_count": 3960,
+            "current_count": 1719,
+            "reference_share": 0.09997455390093006,
+            "current_share": 0.08594991405008595,
+            "contribution": 0.002119837788151539
+          },
+          {
+            "bin": "(0.01030927835051565, 0.019230769230769384]",
+            "reference_count": 3961,
+            "current_count": 1836,
+            "reference_share": 0.0999998000004,
+            "current_share": 0.09179990820009182,
+            "contribution": 0.0007015572273488471
+          },
+          {
+            "bin": "(0.019230769230769384, 0.03039288361749448]",
+            "reference_count": 3962,
+            "current_count": 1858,
+            "reference_share": 0.10002504609986992,
+            "current_share": 0.09289990710009291,
+            "contribution": 0.0005265333066717679
+          },
+          {
+            "bin": "(0.03039288361749448, 0.046813310772701566]",
+            "reference_count": 3960,
+            "current_count": 1879,
+            "reference_share": 0.09997455390093006,
+            "current_share": 0.09394990605009396,
+            "contribution": 0.0003744557622418505
+          },
+          {
+            "bin": "(0.046813310772701566, 0.07739557739557745]",
+            "reference_count": 3961,
+            "current_count": 1839,
+            "reference_share": 0.0999998000004,
+            "current_share": 0.09194990805009196,
+            "contribution": 0.0006755810232733202
+          },
+          {
+            "bin": "(0.07739557739557745, 0.9367296631059983]",
+            "reference_count": 3961,
+            "current_count": 1864,
+            "reference_share": 0.0999998000004,
+            "current_share": 0.09319990680009321,
+            "contribution": 0.00047885843623592854
+          },
+          {
+            "bin": "> 0.9367296631059983",
+            "reference_count": 0,
+            "current_count": 2,
+            "reference_share": 9.999980000039998e-07,
+            "current_share": 9.999990000010002e-05,
+            "contribution": 0.0004559114961063385
+          }
+        ]
+      }
+    },
+    "holdout": {
+      "n": 8037
+    },
+    "reference": {
+      "n": 39610
+    },
+    "replay": {
+      "n": 28100
+    },
+    "stable": {
+      "n": 25262,
+      "drift": false,
+      "max_psi": 0.06174125209496786,
+      "threshold": 0.2,
+      "psi": {
+        "age": 0.0032975363854044243,
+        "pace_5": 0.028279906689779942,
+        "pace_10": 0.01634809600385945,
+        "pace_15": 0.014484584008433603,
+        "pace_change": 0.06174125209496786
+      },
+      "bins": {
+        "age": [
+          {
+            "bin": "< 18.0",
+            "reference_count": 0,
+            "current_count": 0,
+            "reference_share": 9.99998000004e-07,
+            "current_share": 9.99998000004e-07,
+            "contribution": 0.0
+          },
+          {
+            "bin": "[18.0, 28.0]",
+            "reference_count": 4314,
+            "current_count": 3172,
+            "reference_share": 0.10891167311328595,
+            "current_share": 0.12556383722637512,
+            "contribution": 0.0023692212371946666
+          },
+          {
+            "bin": "(28.0, 33.0]",
+            "reference_count": 4084,
+            "current_count": 2484,
+            "reference_share": 0.10310507023520164,
+            "current_share": 0.09832931011044004,
+            "contribution": 0.00022649718137452568
+          },
+          {
+            "bin": "(33.0, 37.0]",
+            "reference_count": 3865,
+            "current_count": 2475,
+            "reference_share": 0.09757617445128655,
+            "current_share": 0.09797304449409788,
+            "contribution": 1.610909498722677e-06
+          },
+          {
+            "bin": "(37.0, 41.0]",
+            "reference_count": 4643,
+            "current_count": 2840,
+            "reference_share": 0.11721763983889352,
+            "current_share": 0.11242159449019716,
+            "contribution": 0.00020036119995664185
+          },
+          {
+            "bin": "(41.0, 44.0]",
+            "reference_count": 3327,
+            "current_count": 2015,
+            "reference_share": 0.08399377293646323,
+            "current_share": 0.07976391299216452,
+            "contribution": 0.00021856312501898888
+          },
+          {
+            "bin": "(44.0, 47.0]",
+            "reference_count": 4100,
+            "current_count": 2629,
+            "reference_share": 0.10350900782672054,
+            "current_share": 0.1040691450403973,
+            "contribution": 3.0230007865088633e-06
+          },
+          {
+            "bin": "(47.0, 50.0]",
+            "reference_count": 3405,
+            "current_count": 2107,
+            "reference_share": 0.08596296869511791,
+            "current_share": 0.0834057392925512,
+            "contribution": 7.722700714183291e-05
+          },
+          {
+            "bin": "(50.0, 55.0]",
+            "reference_count": 4640,
+            "current_count": 2983,
+            "reference_share": 0.11714190154048373,
+            "current_share": 0.11808225928318947,
+            "contribution": 7.5185932596000726e-06
+          },
+          {
+            "bin": "(55.0, 60.0]",
+            "reference_count": 3690,
+            "current_count": 2256,
+            "reference_share": 0.09315810704404849,
+            "current_share": 0.08930391449643829,
+            "contribution": 0.00016285043895694564
+          },
+          {
+            "bin": "(60.0, 82.0]",
+            "reference_count": 3542,
+            "current_count": 2301,
+            "reference_share": 0.08942168432249857,
+            "current_share": 0.09108524257814916,
+            "contribution": 3.06636922159909e-05
+          },
+          {
+            "bin": "> 82.0",
+            "reference_count": 0,
+            "current_count": 0,
+            "reference_share": 9.99998000004e-07,
+            "current_share": 9.99998000004e-07,
+            "contribution": 0.0
+          }
+        ],
+        "pace_5": [
+          {
+            "bin": "< 173.8",
+            "reference_count": 0,
+            "current_count": 10,
+            "reference_share": 9.999980000039998e-07,
+            "current_share": 0.00039585108067492677,
+            "contribution": 0.0023616201517509105
+          },
+          {
+            "bin": "[173.8, 244.2]",
+            "reference_count": 4001,
+            "current_count": 3614,
+            "reference_share": 0.10100964397919726,
+            "current_share": 0.14306058055591855,
+            "contribution": 0.014635920296921904
+          },
+          {
+            "bin": "(244.2, 257.0]",
+            "reference_count": 3958,
+            "current_count": 2640,
+            "reference_share": 0.0999240617019902,
+            "current_share": 0.10450468529818067,
+            "contribution": 0.00020530992241227927
+          },
+          {
+            "bin": "(257.0, 271.4]",
+            "reference_count": 3964,
+            "current_count": 2684,
+            "reference_share": 0.10007553829880979,
+            "current_share": 0.10624643005315035,
+            "contribution": 0.0003692410095450739
+          },
+          {
+            "bin": "(271.4, 282.8]",
+            "reference_count": 3922,
+            "current_count": 2388,
+            "reference_share": 0.09901520212107266,
+            "current_share": 0.09452923806517252,
+            "contribution": 0.00020798818386134256
+          },
+          {
+            "bin": "(282.8, 294.0]",
+            "reference_count": 4006,
+            "current_count": 2308,
+            "reference_share": 0.10113587447654693,
+            "current_share": 0.0913624294197731,
+            "contribution": 0.0009932807657637164
+          },
+          {
+            "bin": "(294.0, 306.0]",
+            "reference_count": 3975,
+            "current_count": 2260,
+            "reference_share": 0.10035324539297905,
+            "current_share": 0.08946234423253345,
+            "contribution": 0.0012511316255301454
+          },
+          {
+            "bin": "(306.0, 319.6]",
+            "reference_count": 3901,
+            "current_count": 2078,
+            "reference_share": 0.09848503403220407,
+            "current_share": 0.08225785456424979,
+            "contribution": 0.0029216341551681927
+          },
+          {
+            "bin": "(319.6, 338.0]",
+            "reference_count": 3993,
+            "current_count": 2117,
+            "reference_share": 0.1008076751834378,
+            "current_share": 0.08380167377888201,
+            "contribution": 0.0031420545776085847
+          },
+          {
+            "bin": "(338.0, 367.8]",
+            "reference_count": 3937,
+            "current_count": 2316,
+            "reference_share": 0.09939389361312163,
+            "current_share": 0.09167911028431305,
+            "contribution": 0.0006233246442419797
+          },
+          {
+            "bin": "(367.8, 1704.6]",
+            "reference_count": 3953,
+            "current_count": 2847,
+            "reference_share": 0.09979783120464054,
+            "current_share": 0.11269880266815166,
+            "contribution": 0.001568401356975814
+          },
+          {
+            "bin": "> 1704.6",
+            "reference_count": 0,
+            "current_count": 0,
+            "reference_share": 9.999980000039998e-07,
+            "current_share": 9.99999000001e-07,
+            "contribution": 9.999955005391748e-19
+          }
+        ],
+        "pace_10": [
+          {
+            "bin": "< 176.2",
+            "reference_count": 0,
+            "current_count": 7,
+            "reference_share": 9.99998000004e-07,
+            "current_share": 0.0002770960335682052,
+            "contribution": 0.0015528651931984959
+          },
+          {
+            "bin": "[176.2, 243.8]",
+            "reference_count": 3979,
+            "current_count": 3227,
+            "reference_share": 0.10045422979085879,
+            "current_share": 0.1277412714749426,
+            "contribution": 0.006557204445052154
+          },
+          {
+            "bin": "(243.8, 257.0]",
+            "reference_count": 3995,
+            "current_count": 2670,
+            "reference_share": 0.1008581673823777,
+            "current_share": 0.10569234423244399,
+            "contribution": 0.0002263226943946147
+          },
+          {
+            "bin": "(257.0, 271.8]",
+            "reference_count": 3922,
+            "current_count": 2621,
+            "reference_share": 0.09901520212107268,
+            "current_share": 0.10375267199746654,
+            "contribution": 0.00022141284542844759
+          },
+          {
+            "bin": "(271.8, 283.8]",
+            "reference_count": 3971,
+            "current_count": 2541,
+            "reference_share": 0.10025226099509933,
+            "current_share": 0.10058586018525849,
+            "contribution": 1.108241018892367e-06
+          },
+          {
+            "bin": "(283.8, 295.0]",
+            "reference_count": 4011,
+            "current_count": 2339,
+            "reference_share": 0.10126210497389661,
+            "current_share": 0.09258966035943314,
+            "contribution": 0.0007764854024566171
+          },
+          {
+            "bin": "(295.0, 307.0]",
+            "reference_count": 3916,
+            "current_count": 2174,
+            "reference_share": 0.09886372552425307,
+            "current_share": 0.08605811099675402,
+            "contribution": 0.0017763899131131478
+          },
+          {
+            "bin": "(307.0, 321.6]",
+            "reference_count": 3966,
+            "current_count": 2226,
+            "reference_share": 0.10012603049774968,
+            "current_share": 0.08811653867468926,
+            "contribution": 0.0015344462366390533
+          },
+          {
+            "bin": "(321.6, 340.6]",
+            "reference_count": 3933,
+            "current_count": 2261,
+            "reference_share": 0.09929290921524192,
+            "current_share": 0.08950201884253028,
+            "contribution": 0.0010164214954179853
+          },
+          {
+            "bin": "(340.6, 374.2]",
+            "reference_count": 3959,
+            "current_count": 2317,
+            "reference_share": 0.09994930780146015,
+            "current_share": 0.09171878711107592,
+            "contribution": 0.0007072972144677714
+          },
+          {
+            "bin": "(374.2, 687.6]",
+            "reference_count": 3958,
+            "current_count": 2878,
+            "reference_share": 0.09992406170199022,
+            "current_share": 0.11392605494418494,
+            "contribution": 0.001836208547860555
+          },
+          {
+            "bin": "> 687.6",
+            "reference_count": 0,
+            "current_count": 1,
+            "reference_share": 9.99998000004e-07,
+            "current_share": 3.9585147652600746e-05,
+            "contribution": 0.00014193377481171572
+          }
+        ],
+        "pace_15": [
+          {
+            "bin": "< 179.6",
+            "reference_count": 0,
+            "current_count": 2,
+            "reference_share": 9.99998000004e-07,
+            "current_share": 7.91702953052015e-05,
+            "contribution": 0.00034172951943579297
+          },
+          {
+            "bin": "[179.6, 244.6]",
+            "reference_count": 3987,
+            "current_count": 3020,
+            "reference_share": 0.10065619858661824,
+            "current_share": 0.11954714591085426,
+            "contribution": 0.003249244531663427
+          },
+          {
+            "bin": "(244.6, 258.6]",
+            "reference_count": 3970,
+            "current_count": 2760,
+            "reference_share": 0.1002270148956294,
+            "current_share": 0.10925500752117807,
+            "contribution": 0.0007786364341430817
+          },
+          {
+            "bin": "(258.6, 273.6]",
+            "reference_count": 3938,
+            "current_count": 2562,
+            "reference_share": 0.09941913971259159,
+            "current_share": 0.10141714828596313,
+            "contribution": 3.975546457526772e-05
+          },
+          {
+            "bin": "(273.6, 285.8]",
+            "reference_count": 3994,
+            "current_count": 2498,
+            "reference_share": 0.10083292128290776,
+            "current_share": 0.09888369883619667,
+            "contribution": 3.80498006893423e-05
+          },
+          {
+            "bin": "(285.8, 297.2]",
+            "reference_count": 3950,
+            "current_count": 2278,
+            "reference_share": 0.09972209290623077,
+            "current_share": 0.09017496635262451,
+            "contribution": 0.000960778829000413
+          },
+          {
+            "bin": "(297.2, 310.6]",
+            "reference_count": 3955,
+            "current_count": 2170,
+            "reference_share": 0.09984832340358042,
+            "current_share": 0.08589977040614363,
+            "contribution": 0.0020988542857162257
+          },
+          {
+            "bin": "(310.6, 325.6]",
+            "reference_count": 3954,
+            "current_count": 2175,
+            "reference_share": 0.0998230773041105,
+            "current_share": 0.08609769614440663,
+            "contribution": 0.0020302136216835843
+          },
+          {
+            "bin": "(325.6, 346.2]",
+            "reference_count": 3979,
+            "current_count": 2293,
+            "reference_share": 0.10045422979085879,
+            "current_share": 0.09076874356741352,
+            "contribution": 0.0009819843897455425
+          },
+          {
+            "bin": "(346.2, 382.8]",
+            "reference_count": 3929,
+            "current_count": 2478,
+            "reference_share": 0.0991919248173622,
+            "current_share": 0.09809199588314466,
+            "contribution": 1.2265127255371734e-05
+          },
+          {
+            "bin": "(382.8, 638.4]",
+            "reference_count": 3954,
+            "current_count": 3024,
+            "reference_share": 0.0998230773041105,
+            "current_share": 0.11970548650146466,
+            "contribution": 0.0036113424850897596
+          },
+          {
+            "bin": "> 638.4",
+            "reference_count": 0,
+            "current_count": 2,
+            "reference_share": 9.99998000004e-07,
+            "current_share": 7.91702953052015e-05,
+            "contribution": 0.00034172951943579297
+          }
+        ],
+        "pace_change": [
+          {
+            "bin": "< -0.7578317493840196",
+            "reference_count": 0,
+            "current_count": 0,
+            "reference_share": 9.999980000039998e-07,
+            "current_share": 9.99999000001e-07,
+            "contribution": 9.999955005391748e-19
+          },
+          {
+            "bin": "[-0.7578317493840196, -0.02684563758389258]",
+            "reference_count": 3963,
+            "current_count": 1556,
+            "reference_share": 0.10005029219933985,
+            "current_share": 0.06159442815301861,
+            "contribution": 0.01865499991580673
+          },
+          {
+            "bin": "(-0.02684563758389258, -0.013372956909360911]",
+            "reference_count": 3959,
+            "current_count": 1733,
+            "reference_share": 0.09994930780146014,
+            "current_share": 0.06860099228096482,
+            "contribution": 0.011798130902850213
+          },
+          {
+            "bin": "(-0.013372956909360911, -0.004824259131633313]",
+            "reference_count": 3961,
+            "current_count": 1956,
+            "reference_share": 0.0999998000004,
+            "current_share": 0.07742847138001568,
+            "contribution": 0.005774053412298788
+          },
+          {
+            "bin": "(-0.004824259131633313, 0.0026684456304202353]",
+            "reference_count": 3962,
+            "current_count": 2215,
+            "reference_share": 0.10002504609986992,
+            "current_share": 0.08768101436949628,
+            "contribution": 0.0016258968982414352
+          },
+          {
+            "bin": "(0.0026684456304202353, 0.01030927835051565]",
+            "reference_count": 3960,
+            "current_count": 2672,
+            "reference_share": 0.09997455390093006,
+            "current_share": 0.10577140875634045,
+            "contribution": 0.00032673712512881227
+          },
+          {
+            "bin": "(0.01030927835051565, 0.019230769230769384]",
+            "reference_count": 3961,
+            "current_count": 2843,
+            "reference_share": 0.0999998000004,
+            "current_share": 0.11254046223588168,
+            "contribution": 0.0014816119663521694
+          },
+          {
+            "bin": "(0.019230769230769384, 0.03039288361749448]",
+            "reference_count": 3962,
+            "current_count": 2664,
+            "reference_share": 0.10002504609986992,
+            "current_share": 0.1054547278918005,
+            "contribution": 0.0002870190916182774
+          },
+          {
+            "bin": "(0.03039288361749448, 0.046813310772701566]",
+            "reference_count": 3960,
+            "current_count": 3006,
+            "reference_share": 0.09997455390093006,
+            "current_share": 0.118992834850883,
+            "contribution": 0.003311987742882452
+          },
+          {
+            "bin": "(0.046813310772701566, 0.07739557739557745]",
+            "reference_count": 3961,
+            "current_count": 3062,
+            "reference_share": 0.0999998000004,
+            "current_share": 0.12120960090266258,
+            "contribution": 0.0040797709513083836
+          },
+          {
+            "bin": "(0.07739557739557745, 0.9367296631059983]",
+            "reference_count": 3961,
+            "current_count": 3552,
+            "reference_share": 0.0999998000004,
+            "current_share": 0.140606303855734,
+            "contribution": 0.01383851897295133
+          },
+          {
+            "bin": "> 0.9367296631059983",
+            "reference_count": 0,
+            "current_count": 3,
+            "reference_share": 9.999980000039998e-07,
+            "current_share": 0.00011875532420247804,
+            "contribution": 0.0005625251155292685
+          }
+        ]
+      }
+    }
+  },
+  "scenario": "current",
+  "consumed": false,
+  "retrain": true
+}

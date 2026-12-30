@@ -1,0 +1,15 @@
+*
+!requirements.txt
+!app.py
+!run.py
+!dags/
+!pipeline/
+!scripts/
+!tests/
+!data/
+data/*
+!data/windows.csv.gz
+!data/windows.json
+**/__pycache__/
+**/*.pyc
+**/.env

@@ -1,0 +1,173 @@
+[
+  {
+    "name": "Decision Tree Classifier",
+    "run_id": "05ef7cb77a3047c9b7d688ae3659ad6c",
+    "status": "FINISHED",
+    "params": {
+      "ccp_alpha": "0.0",
+      "class_weight": "None",
+      "criterion": "gini",
+      "max_depth": "None",
+      "max_features": "None",
+      "max_leaf_nodes": "None",
+      "min_impurity_decrease": "0.0",
+      "min_samples_leaf": "1",
+      "min_samples_split": "2",
+      "min_weight_fraction_leaf": "0.0",
+      "monotonic_cst": "None",
+      "random_state": "42",
+      "splitter": "best"
+    },
+    "metrics": {
+      "Accuracy": 0.5983,
+      "AUC": 0.555441,
+      "Recall": 0.42125,
+      "Prec.": 0.411641,
+      "F1": 0.416313,
+      "Kappa": 0.11019,
+      "MCC": 0.110235,
+      "TT": 0.206
+    }
+  },
+  {
+    "name": "Random Forest Classifier",
+    "run_id": "d458f8d9df3d450fb97939f1db92261c",
+    "status": "FINISHED",
+    "params": {
+      "bootstrap": "True",
+      "ccp_alpha": "0.0",
+      "class_weight": "None",
+      "criterion": "gini",
+      "max_depth": "None",
+      "max_features": "sqrt",
+      "max_leaf_nodes": "None",
+      "max_samples": "None",
+      "min_impurity_decrease": "0.0",
+      "min_samples_leaf": "1",
+      "min_samples_split": "2",
+      "min_weight_fraction_leaf": "0.0",
+      "monotonic_cst": "None",
+      "n_estimators": "100",
+      "n_jobs": "1",
+      "oob_score": "False",
+      "random_state": "42",
+      "verbose": "0",
+      "warm_start": "False"
+    },
+    "metrics": {
+      "Accuracy": 0.66795,
+      "AUC": 0.644893,
+      "Recall": 0.324863,
+      "Prec.": 0.519276,
+      "F1": 0.399591,
+      "Kappa": 0.186679,
+      "MCC": 0.196495,
+      "TT": 5.128
+    }
+  },
+  {
+    "name": "Logistic Regression",
+    "run_id": "b99887491ca54eedb1beb79bd63a3ccd",
+    "status": "FINISHED",
+    "params": {
+      "C": "1.0",
+      "class_weight": "None",
+      "dual": "False",
+      "fit_intercept": "True",
+      "intercept_scaling": "1",
+      "l_ratio": "None",
+      "max_iter": "1000",
+      "multi_class": "auto",
+      "n_jobs": "None",
+      "penalty": "l2",
+      "random_state": "42",
+      "solver": "lbfgs",
+      "tol": "0.0001",
+      "verbose": "0",
+      "warm_start": "False"
+    },
+    "metrics": {
+      "Accuracy": 0.67015,
+      "AUC": 0.658706,
+      "Recall": 0.125478,
+      "Prec.": 0.570171,
+      "F1": 0.205644,
+      "Kappa": 0.094417,
+      "MCC": 0.137927,
+      "TT": 0.104
+    }
+  },
+  {
+    "name": "Light Gradient Boosting Machine",
+    "run_id": "de24ee08c4f143cb9c009d946e8a7f58",
+    "status": "FINISHED",
+    "params": {
+      "boosting_type": "gbdt",
+      "class_weight": "None",
+      "colsample_bytree": "1.0",
+      "importance_type": "split",
+      "learning_rate": "0.1",
+      "max_depth": "-1",
+      "min_child_samples": "20",
+      "min_child_weight": "0.001",
+      "min_split_gain": "0.0",
+      "n_estimators": "100",
+      "n_jobs": "1",
+      "num_leaves": "31",
+      "objective": "None",
+      "random_state": "42",
+      "reg_alpha": "0.0",
+      "reg_lambda": "0.0",
+      "subsample": "1.0",
+      "subsample_for_bin": "200000",
+      "subsample_freq": "0"
+    },
+    "metrics": {
+      "Accuracy": 0.68975,
+      "AUC": 0.670146,
+      "Recall": 0.27476,
+      "Prec.": 0.596197,
+      "F1": 0.376039,
+      "Kappa": 0.205378,
+      "MCC": 0.232758,
+      "TT": 0.2
+    }
+  },
+  {
+    "name": "Gradient Boosting Classifier",
+    "run_id": "bb248ab5296a4004823153cda7b61cc7",
+    "status": "FINISHED",
+    "params": {
+      "ccp_alpha": "0.0",
+      "criterion": "friedman_mse",
+      "init": "None",
+      "learning_rate": "0.1",
+      "loss": "log_loss",
+      "max_depth": "3",
+      "max_features": "None",
+      "max_leaf_nodes": "None",
+      "min_impurity_decrease": "0.0",
+      "min_samples_leaf": "1",
+      "min_samples_split": "2",
+      "min_weight_fraction_leaf": "0.0",
+      "n_estimators": "100",
+      "n_iter_no_change": "None",
+      "random_state": "42",
+      "subsample": "1.0",
+      "tol": "0.0001",
+      "validation_fraction": "0.1",
+      "verbose": "0",
+      "warm_start": "False"
+    },
+    "metrics": {
+      "Accuracy": 0.68605,
+      "AUC": 0.673483,
+      "Recall": 0.24258,
+      "Prec.": 0.595471,
+      "F1": 0.344623,
+      "Kappa": 0.183748,
+      "MCC": 0.215883,
+      "TT": 2.958
+    }
+  }
+]
