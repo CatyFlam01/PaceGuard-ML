@@ -165,6 +165,11 @@ def analyze(df: pd.DataFrame) -> dict:
     }
 
 
+def number(value, fmt=",d"):
+    """Russian decimal separator and digit grouping for the human-readable report."""
+    return format(value, fmt).replace(",", " ").replace(".", ",")
+
+
 def render_markdown(result: dict) -> str:
     """Summarise the replay. Proxy utility is conditional on the declared weights."""
     a, b = result["arms"]["A"], result["arms"]["B"]
@@ -174,26 +179,45 @@ def render_markdown(result: dict) -> str:
     decision = (
         "Перевести B в Production" if result["promote"] else "Оставить A в Production"
     )
-    low, high = main["ci95"]
+    low, high = (1000 * bound for bound in main["ci95"])
+    reasons = {
+        "sample_size": "в одной из групп мало участников",
+        "allocation": "доли трафика отличаются от плана",
+        "value": "значимый рост полезности не подтверждён",
+        "accuracy": "снизилась доля верных ответов",
+        "recall": "снизилась доля обнаруженных замедлений",
+    }
+    failed = [reason for key, reason in reasons.items() if not result["checks"][key]]
+    explanation = ", ".join(failed) if failed else "все пять условий выполнены"
     lines = [
-        "# PaceGuard ML. Сравнение версий A и B",
+        "# PaceGuard ML. Результаты A/B-теста",
+        "",
+        f"**{decision}.** {explanation.capitalize()}.",
         "",
         (
-            f"**{decision}.** Разница B − A по средней полезности прогноза составила "
-            f"{main['delta']:+.5f} у. е. на человека (95% ДИ от {low:+.5f} до {high:+.5f}, "
-            f"p = {main['p_value']:.4g}). При одинаковом числе участников это "
-            f"{main['delta_per_1000']:+.2f} у. е. на тысячу прогнозов."
+            f"Доля верных прогнозов у A составила {number(a['accuracy'], '.2%')}, "
+            f"у B — {number(b['accuracy'], '.2%')}. Из всех участников, которые замедлились, "
+            f"A выявила {number(a['recall'], '.2%')}, а B — {number(b['recall'], '.2%')}."
         ),
         "",
         (
-            f"В эксперименте `{result['experiment_id']}` каждый из {result['n']} участников "
-            f"получил один прогноз. Доля B по плану {result['share_b']:.1%}, "
-            f"по журналу {b['n'] / result['n']:.2%}."
+            f"Разница в полезности B − A на тысячу прогнозов составила "
+            f"{number(main['delta_per_1000'], '+.2f')} у. е. "
+            f"(95% ДИ от {number(low, '+.2f')} до {number(high, '+.2f')}, "
+            f"p = {number(main['p_value'], '.4g')}). "
+            "Этот тест оценивает разницу в средней полезности. Полноту я проверял отдельно."
+        ),
+        "",
+        (
+            f"В эксперименте `{result['experiment_id']}` я воспроизвёл по одному запросу "
+            f"для каждого из {number(result['n'])} финишёров. "
+            f"На долю B по плану приходилось {number(result['share_b'], '.1%')} запросов, "
+            f"фактически — {number(b['n'] / result['n'], '.2%')}."
         ),
         "",
         f"| Метрика | A · v{a['version']} | B · v{b['version']} |",
         "|:---|---:|---:|",
-        f"| Число прогнозов | {a['n']} | {b['n']} |",
+        f"| Число прогнозов | {number(a['n'])} | {number(b['n'])} |",
     ]
     for key, name, fmt in [
         ("threshold", "Порог предупреждения", ".6f"),
@@ -206,9 +230,9 @@ def render_markdown(result: dict) -> str:
         ("conversion_rate", "Верные предупреждения / все прогнозы", ".2%"),
         ("engagement_rate", "Доля участников с предупреждением", ".2%"),
         ("value_per_request", "Средняя полезность, у. е.", ".5f"),
-        ("value_total", "Суммарная полезность, у. е.", "d"),
+        ("value_total", "Суммарная полезность, у. е.", ",d"),
     ]:
-        cells = ["н/д" if arm[key] is None else format(arm[key], fmt) for arm in (a, b)]
+        cells = ["н/д" if arm[key] is None else number(arm[key], fmt) for arm in (a, b)]
         lines.append(f"| {name} | {cells[0]} | {cells[1]} |")
     lines.extend(
         [
@@ -223,7 +247,7 @@ def render_markdown(result: dict) -> str:
         for label, (skip, send) in zip(
             ["Без замедления", "Замедление"], metrics["confusion_matrix"]
         ):
-            lines.append(f"| {arm} | {label} | {skip} | {send} |")
+            lines.append(f"| {arm} | {label} | {number(skip)} | {number(send)} |")
     lines.extend(
         [
             "",
@@ -237,15 +261,15 @@ def render_markdown(result: dict) -> str:
             "",
             (
                 f"- Двусторонний t-тест Уэлча сравнивает среднюю полезность в группах "
-                f"(t = {main['t']:.3f}, df = {main['df']:.1f}, p = {main['p_value']:.4g})."
+                f"(t = {number(main['t'], '.3f')}, df = {number(main['df'], '.1f')}, p = {number(main['p_value'], '.4g')})."
             ),
             (
-                f"- Доля правильных решений изменилась на {acc['delta'] * 100:+.2f} п. п. "
-                f"({acc['method']}, p = {acc['p_value']:.4g}). Это дополнительный анализ."
+                f"- Доля правильных решений изменилась на {number(acc['delta'] * 100, '+.2f')} п. п. "
+                f"({acc['method']}, p = {number(acc['p_value'], '.4g')}). Это дополнительный анализ."
             ),
             (
-                f"- Проверка распределения трафика (SRM) сопоставляет наблюдаемые размеры "
-                f"групп с планом ({srm['method']}, p = {srm['p_value']:.4g})."
+                f"- Проверка трафика (SRM) сопоставляет размеры "
+                f"групп с планом ({srm['method']}, p = {number(srm['p_value'], '.4g')})."
             ),
             "",
             "| Условие перевода в Production | Выполнено |",
@@ -254,8 +278,8 @@ def render_markdown(result: dict) -> str:
     )
     for key, rule in [
         ("sample_size", f"Не менее {policy['min_per_arm']} участников в каждой группе"),
-        ("allocation", f"Нет сигнала SRM при p ≥ {policy['srm_alpha']}"),
-        ("value", f"Рост средней полезности при p < {policy['alpha']}"),
+        ("allocation", f"Нет сигнала SRM при p ≥ {number(policy['srm_alpha'], 'g')}"),
+        ("value", f"Рост средней полезности при p < {number(policy['alpha'], 'g')}"),
         ("accuracy", "Accuracy B ≥ Accuracy A"),
         ("recall", "Recall B ≥ Recall A"),
     ]:

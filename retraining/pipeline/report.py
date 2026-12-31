@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .analysis import analyze, render_markdown
+from .analysis import analyze, number, render_markdown
 from .config import LOGS, ROOT, STATE, read_json, write_json
 from .data import FEATURES, to_features, windows
 from .replay import join_labels
@@ -158,28 +158,21 @@ def save_report(directory):
         v = result["arms"][key]["version"]
         metrics = (baseline if key == "A" else candidate)["metrics"]
         table.append(
-            f"| {key} | v{v} | {metrics['auc']:.4f} | {metrics['accuracy']:.4f} | "
-            f"{metrics['recall']:.4f} | {result['before'][v]} | {result['after'][v]} |"
+            f"| {key} | v{v} | {number(metrics['auc'], '.4f')} | "
+            f"{number(metrics['accuracy'], '.2%')} | {number(metrics['recall'], '.2%')} | "
+            f"{result['before'][v]} | {result['after'][v]} |"
         )
     text = (
         render_markdown(result)
         + f"""
-## Как получены прогнозы
+## Как я проверял модели до A/B
 
-Локальный прогон Flask через WSGI с {start} по {end} (UTC).
-Для каждого финишёра рассчитан прогноз на отметке 15 км. Модель использует возраст,
-темп на трёх пятикилометровых отрезках и относительное изменение темпа от первого
-отрезка к третьему. Положительный класс означает, что прохождение второй половины
-марафона заняло более чем на 15% больше времени, чем первой. Метки присоединены
-после расчёта прогнозов по историческим результатам Нью-Йоркского марафона.
-Участникам предупреждения не отправлялись.
-
-В контрольной выборке Бостона 2024 года (n = {stable["n"]}) максимальный PSI равен {stable["max_psi"]:.4f}.
-В окне обучения `{monitor["scenario"]}` он достиг {current["max_psi"]:.4f} при пороге {current["threshold"]:g}.
-PyCaret сравнил {candidate["models_logged"]} моделей по средней ROC-AUC на пяти фолдах.
-Победил алгоритм `{candidate["winner"]}`. На отдельной выборке из {windows_["holdout"]["n"]}
-записей он прошёл пороги ROC-AUC ≥ {candidate["gate"]["min_auc"]:.2f} и
-recall ≥ {candidate["gate"]["min_recall"]:.2f}.
+На выборке из {number(stable["n"])} финишёров Бостонского марафона 2024 года максимум PSI составил {number(stable["max_psi"], ".4f")}.
+На выборке для обучения он достиг {number(current["max_psi"], ".4f")} при пороге {number(current["threshold"], ".2f")}.
+PyCaret сравнил {candidate["models_logged"]} моделей по средней ROC-AUC на пяти разбиениях.
+Победил алгоритм `{candidate["winner"]}`. На отдельной выборке из {number(windows_["holdout"]["n"])}
+результатов он прошёл обе проверки (ROC-AUC ≥ {number(candidate["gate"]["min_auc"], ".2f")} и
+полнота ≥ {number(candidate["gate"]["min_recall"], ".2%")}).
 
 | Модель | Версия | ROC-AUC на проверке | Accuracy | Recall | До A/B | После A/B |
 |:---|:---|---:|---:|---:|:---|:---|
@@ -187,15 +180,22 @@ recall ≥ {candidate["gate"]["min_recall"]:.2f}.
         + "\n".join(table)
         + f"""
 
-Модель A (CatBoost) обучена на результатах Бостонского марафона 2021–2022 годов
-(n = {windows_["reference"]["n"]}). Порог A выбран на данных Бостона 2023 года
-(n = {windows_["calibration"]["n"]}). Для B заранее установлен порог 1/3, при котором
-ожидаемая полезность предупреждения и его отсутствия совпадает для калиброванных вероятностей.
-Для модели B использованы {current["n"]} записей Нью-Йоркского марафона.
-Обе модели проверялись на одних и тех же финишёрах из отложенной выборки.
-В A/B-эксперименте использованы другие участники, каждый попал только в одну группу.
-Сравнение учитывает одновременно смену алгоритма, данных обучения и порога предупреждения.
-Эффект каждого изменения по отдельности этот эксперимент оценить не позволяет.
+Я обучил A на {number(windows_["reference"]["n"])} результатах Бостонского марафона 2021–2022 годов.
+Порог для A подобрал по F1 на данных Бостона 2023 года ({number(windows_["calibration"]["n"])} участников).
+Для B я взял {number(current["n"])} результатов Нью-Йоркского марафона и задал порог 1/3 по стоимости ошибок.
+До A/B обе модели прогнозировали исходы для одних и тех же участников.
+В итоговом эксперименте я использовал других бегунов. Каждый попал только в одну группу.
+Поэтому сравнение отражает общий эффект смены алгоритма, обучающих данных и порога.
+
+## Как я воспроизвёл забег
+
+Я передал во Flask через WSGI возраст, темп на трёх пятикилометровых отрезках и изменение
+темпа между первым и третьим отрезками. На 15-м километре все эти данные уже известны.
+Затем я сверил прогнозы с результатами финиша. Если вторая половина марафона заняла
+более чем на 15% больше времени, чем первая, я засчитывал замедление.
+Участникам я не отправлял уведомлений.
+
+По журналу Flask обработал запросы с {start} по {end} (UTC).
 """
     )
     (directory / "report.md").write_text(text, encoding="utf-8")
@@ -212,8 +212,9 @@ def export():
         raise ValueError("Export requires the complete local replay")
     result["journal_sha256"] = _archive(df, dest / "requests.jsonl.gz", public=True)
     write_json(dest / "decision.json", result)
-    for name in ("monitor.json", "experiments.json", "ranking.csv", "report.md"):
+    for name in ("monitor.json", "experiments.json", "ranking.csv"):
         shutil.copyfile(STATE / name, dest / name)
+    save_report(dest)
     if (STATE / "http.json").is_file():
         shutil.copyfile(STATE / "http.json", dest / "http.json")
 

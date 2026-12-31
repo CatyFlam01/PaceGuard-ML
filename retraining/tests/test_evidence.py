@@ -6,13 +6,21 @@ import pytest
 
 from app import choose_arm
 from pipeline.config import ROOT, read_json
-from pipeline.report import verify
+from pipeline.report import save_report, verify
 
 REPORTS = ROOT / "reports"
 
 
 def test_recompute_public_experiment():
     verify(REPORTS)
+
+
+def test_published_report_matches_the_decision(tmp_path):
+    for file in ("monitor.json", "decision.json"):
+        (tmp_path / file).write_bytes((REPORTS / file).read_bytes())
+    save_report(tmp_path)
+    text = (tmp_path / "report.md").read_text(encoding="utf-8")
+    assert text == (REPORTS / "report.md").read_text(encoding="utf-8")
 
 
 def test_pycaret_and_mlflow_agree():

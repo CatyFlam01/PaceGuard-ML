@@ -53,6 +53,7 @@ def test_metrics_direction_and_report():
     assert result["promote"] is True
     report = render_markdown(json.loads(json.dumps(result, allow_nan=False)))
     assert "Перевести B в Production" in report
+    assert "Все пять условий выполнены." in report
     assert "| A | Замедление | 125 | 125 |" in report
     assert analyze(df.sample(frac=1, random_state=10)) == result
 
@@ -66,6 +67,9 @@ def test_negative_significant_effect_stays_in_staging():
     assert not result["checks"]["recall"]
     assert not result["checks"]["accuracy"]
     assert result["decision"] == "keep"
+    report = render_markdown(result)
+    assert "снизилась доля верных ответов" in report.lower()
+    assert "снизилась доля обнаруженных замедлений" in report.lower()
 
 
 def test_sample_size_and_srm_can_each_block_a_win():
@@ -210,12 +214,18 @@ def local_archive(tmp_path, monkeypatch):
         "threshold": 1 / 3,
         "stages": before,
         "gate": {"min_auc": 0.6, "min_recall": 0.45},
-        "metrics": {"auc": 0.8, "recall": 0.7},
+        "metrics": {"auc": 0.8, "recall": 0.7, "accuracy": 0.65},
+        "models_logged": 5,
+        "winner": "gbc",
     }
     result.update(
         before=before,
         after=before,
-        baseline={"version": "1", "threshold": 0.3275},
+        baseline={
+            "version": "1",
+            "threshold": 0.3275,
+            "metrics": {"auc": 0.75, "recall": 0.71, "accuracy": 0.6},
+        },
         candidate=candidate,
         data={"sha256": "test"},
         period_utc=[df.timestamp.min(), df.timestamp.max()],
@@ -266,12 +276,30 @@ def test_export_minimizes_public_records_without_changing_local_decision(
     result, rows = local_archive
     journal = tmp_path / "requests.jsonl.gz"
     original = journal.read_bytes()
-    for name in ("monitor.json", "experiments.json", "ranking.csv", "report.md"):
+    write_json(
+        tmp_path / "monitor.json",
+        {
+            "scenario": "current",
+            "windows": {
+                "stable": {"n": 100, "max_psi": 0.04},
+                "current": {"n": 100, "max_psi": 0.3, "threshold": 0.2},
+                "reference": {"n": 100},
+                "calibration": {"n": 50},
+                "holdout": {"n": 50},
+            },
+        },
+    )
+    for name in ("experiments.json", "ranking.csv"):
         (tmp_path / name).write_text("test", encoding="utf-8")
+    (tmp_path / "report.md").write_text("outdated", encoding="utf-8")
     if with_http:
         write_json(tmp_path / "http.json", {"status": "ok"})
     report.export()
     dest = tmp_path / "reports"
+    text = (dest / "report.md").read_text(encoding="utf-8")
+    assert "Оставить A в Production" in text
+    assert "| B | v2 | 0,8000 | 65,00% | 70,00% | Staging | Staging |" in text
+    assert (tmp_path / "report.md").read_text(encoding="utf-8") == "outdated"
     assert (dest / "http.json").exists() == with_http
     assert journal.read_bytes() == original
     assert read_json(tmp_path / "decision.json") == result
